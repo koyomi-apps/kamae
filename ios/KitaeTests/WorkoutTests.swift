@@ -361,6 +361,31 @@ struct AppModelTests {
         #expect(FinishQuestion.first(for: workout, startingAnotherDay: false) == nil)
     }
 
+    @Test func anExerciseAddedToAWorkoutCanBeTakenOut() throws {
+        model.startEmptyWorkout()
+        let workout = try #require(model.workout)
+        let ids = try #require(model.selectedDay?.exercises.prefix(2).map(\.exercise.id))
+        try #require(ids.count == 2)
+        workout.addExercise(ids[0])
+        workout.addExercise(ids[1])
+        workout.addSet(to: ids[0])
+        let added = workout.exercises.filter { !$0.isInDay }.count
+        #expect(added == 2)
+
+        workout.removeExercise(ids[0])
+        #expect(workout.exercises.map(\.id) == [ids[1]])
+        #expect(workout.setCount == 1)
+    }
+
+    @Test func aDaysExercisesStayInItsWorkout() throws {
+        let day = try #require(model.selectedDay)
+        model.startWorkout(day)
+        let workout = try #require(model.workout)
+        let ofDay = workout.exercises.filter { $0.isInDay }.count
+        #expect(ofDay > 0)
+        #expect(ofDay == workout.exercises.count)
+    }
+
     @Test func anEmptyWorkoutLeavesThePlanAsItIs() throws {
         let day = try #require(model.selectedDay)
         model.startEmptyWorkout()

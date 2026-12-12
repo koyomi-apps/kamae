@@ -26,17 +26,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
-import androidx.compose.material3.SwipeToDismissBox
-import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -72,6 +67,7 @@ import ca.gureet.kitae.ui.components.DayChip
 import ca.gureet.kitae.ui.components.DisplayText
 import ca.gureet.kitae.ui.components.Hairline
 import ca.gureet.kitae.ui.components.KamaeIcon
+import ca.gureet.kitae.ui.components.Swipeable
 import ca.gureet.kitae.ui.muscleName
 import ca.gureet.kitae.ui.setSummary
 import ca.gureet.kitae.ui.theme.KitaeType
@@ -485,33 +481,6 @@ private fun ExerciseCard(
             KamaeIcon(R.drawable.ic_add, null, tint = colors.olive, size = 20.dp)
             Text(stringResource(R.string.add_set), color = colors.olive, fontSize = 16.sp)
         }
-    }
-}
-
-/** A row that's taken out by swiping it to the start, over red. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun Swipeable(onSwiped: () -> Unit, shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(0.dp), content: @Composable () -> Unit) {
-    val colors = kitaeColors
-    val state = rememberSwipeToDismissBoxState()
-    LaunchedEffect(state.currentValue) {
-        if (state.currentValue == SwipeToDismissBoxValue.EndToStart) {
-            onSwiped()
-            state.snapTo(SwipeToDismissBoxValue.Settled)
-        }
-    }
-    SwipeToDismissBox(
-        state = state,
-        enableDismissFromStartToEnd = false,
-        backgroundContent = {
-            if (state.dismissDirection == SwipeToDismissBoxValue.EndToStart) {
-                Box(Modifier.fillMaxSize().background(colors.error, shape).padding(horizontal = 20.dp), contentAlignment = Alignment.CenterEnd) {
-                    KamaeIcon(R.drawable.ic_delete, stringResource(R.string.remove), tint = colors.paper, size = 20.dp)
-                }
-            }
-        },
-    ) {
-        Box(Modifier.background(colors.card, shape)) { content() }
     }
 }
 

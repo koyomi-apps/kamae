@@ -2,14 +2,19 @@
 
 package ca.gureet.kitae
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import ca.gureet.kitae.app.AppState
 import ca.gureet.kitae.app.KamaeRoot
 import ca.gureet.kitae.app.Navigator
@@ -146,6 +151,31 @@ class ScreensTest {
         compose.onNodeWithContentDescription("15 seconds more").performClick()
         compose.onAllNodesWithContentDescription("Mark set 01 done")[0].performClick()
         assertEquals(listOf("pauseRest", "addRest 15", "toggleDone 106"), actions.calls)
+        // The day's exercises are changed in the plan, so they have no ⋮ to take them out.
+        compose.onAllNodesWithContentDescription("More for Incline Bench").assertCountEquals(0)
+    }
+
+    @Test
+    fun removingAnExerciseFromAnEmptyWorkout() {
+        show(Samples.emptyWorkoutDone)
+        compose.onNodeWithContentDescription("More for Incline Bench").performClick()
+        compose.onNodeWithText("Remove from workout").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Its set will be removed from this workout.").assertExists()
+        compose.onNodeWithText("Remove from workout").performClick()
+        assertEquals(listOf("removeExercise 1"), actions.calls)
+    }
+
+    @Test
+    fun swipingASetAwayDeletesIt() {
+        show(Samples.emptyWorkoutDone)
+        // From the set's done button, at the end of its row, to the other side of the screen.
+        val done = compose.onNodeWithContentDescription("Mark set 01", substring = true).fetchSemanticsNode().boundsInRoot
+        compose.onRoot().performTouchInput {
+            swipe(done.center, Offset(24f, done.center.y), durationMillis = 400)
+        }
+        compose.waitForIdle()
+        assertEquals(listOf("deleteSet 200"), actions.calls)
     }
 
     @Test

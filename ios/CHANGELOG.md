@@ -2,8 +2,10 @@
 
 What's new in each build of Kamae for iPhone, called Kitae until November 2026. Builds go to [TestFlight](https://testflight.apple.com/join/GTKbw4Hg), and from 1.0 (2) each one is also on [GitHub's Releases page](https://github.com/koyomi-apps/kamae/releases) as an IPA for sideloading.
 
-## 1.0 (6) · 2026-11-28
+## 1.0 (6) · 2026-12-12
 
+- **Remove sets and exercises during a workout.** Swipe a set to the left to delete it, as in the plan editor. Exercises added to a workout, like every exercise in an empty workout, have a ⋯ with Remove from workout. Asked for in issue #38.
+- **10 weighted exercises,** for 179 in all: Weighted Pull-ups, Chin-ups, Dips, Push-ups, Plank, Sit-ups, Crunches, Decline Sit-ups, Hanging Leg Raises and Back Extensions, each with its steps, muscles, animation and energy estimate. Log only the weight you add. Asked for in issue #46.
 - **Empty workouts ask before they finish.** An empty workout has no day to say when it's over, so Finish now asks first, even when every set is done, and a stray tap no longer ends it. One with nothing in it yet says it'll be discarded.
 
 ## 1.0 (5) · 2026-11-21

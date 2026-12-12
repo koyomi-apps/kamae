@@ -274,6 +274,20 @@ data class ExerciseEnergy(
         "cable-woodchoppers" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.05, sides = 2.0), // Cable Woodchoppers
         // Bending sideways costs about as much as a crunch.
         "dumbbell-side-bends" to ExerciseEnergy(perKilogram = 0.006, bodyShare = 0.3, sides = 2.0), // Side Bends
+        // Weighted versions of bodyweight exercises: the bodyweight figures, plus the weight added,
+        // which moves as far as the body on a belt, a little less on the upper back of a push-up,
+        // further than the upper body's middle held on the chest, and about twice as far as the
+        // legs' middle between the feet.
+        "weighted-pull-ups" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.95), // Weighted Pull-ups
+        "weighted-chin-ups" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.95), // Weighted Chin-ups
+        "weighted-dips" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.95), // Weighted Dips
+        "weighted-push-ups" to ExerciseEnergy(perKilogram = 0.014, bodyShare = 0.64, loadFactor = 0.9), // Weighted Push-ups
+        "weighted-plank" to ExerciseEnergy(perKilogram = 0.0, bodyShare = 0.0, holdMETs = 3.5, carryFactor = 1.0), // Weighted Plank
+        "weighted-sit-ups" to ExerciseEnergy(perKilogram = CORE, bodyShare = 0.5, loadFactor = 1.3), // Weighted Sit-ups
+        "weighted-crunches" to ExerciseEnergy(perKilogram = 0.006, bodyShare = 0.35, loadFactor = 1.3), // Weighted Crunches
+        "weighted-decline-sit-ups" to ExerciseEnergy(perKilogram = CORE * 1.6, bodyShare = 0.5, loadFactor = 1.3), // Weighted Decline Sit-ups
+        "weighted-hanging-leg-raises" to ExerciseEnergy(perKilogram = 0.012, bodyShare = 0.35, loadFactor = 2.0), // Weighted Hanging Leg Raises
+        "weighted-back-extensions" to ExerciseEnergy(perKilogram = HINGE, bodyShare = 0.5, loadFactor = 1.3), // Weighted Back Extensions
         )
 
         /**

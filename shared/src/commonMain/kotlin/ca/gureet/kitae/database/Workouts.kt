@@ -115,8 +115,12 @@ abstract class Workouts(private val database: KitaeDatabase) {
     @Transaction
     open suspend fun exercises(workoutId: Long, dayId: Long?): List<WorkoutExercise> {
         val exercises = LinkedHashMap<Long, Exercise>()
+        val ofDay = HashSet<Long>()
         if (dayId != null) {
-            for (exercise in exercisesOfDay(dayId)) exercises.getOrPut(exercise.id) { exercise }
+            for (exercise in exercisesOfDay(dayId)) {
+                exercises.getOrPut(exercise.id) { exercise }
+                ofDay += exercise.id
+            }
         }
         val withSets = exercisesOfWorkout(workoutId).associateBy { it.id }
         val sets = HashMap<Long, MutableList<WorkoutSet>>()
@@ -125,7 +129,7 @@ abstract class Workouts(private val database: KitaeDatabase) {
             exercises.getOrPut(exercise.id) { exercise }
             sets.getOrPut(exercise.id) { mutableListOf() }.add(set)
         }
-        return exercises.values.map { WorkoutExercise(it, sets[it.id].orEmpty()) }
+        return exercises.values.map { WorkoutExercise(it, sets[it.id].orEmpty(), isInDay = it.id in ofDay) }
     }
 
     /**
@@ -188,6 +192,13 @@ abstract class Workouts(private val database: KitaeDatabase) {
 
     @Query("DELETE FROM `sets` WHERE `id` = :setId")
     abstract suspend fun deleteSet(setId: Long)
+
+    /**
+     * Takes an exercise out of a workout with all its sets, as an empty workout's ⋯ does. One of
+     * the workout's day's would still be listed, without sets, so the apps offer it only for others.
+     */
+    @Query("DELETE FROM `sets` WHERE `sessionId` = :workoutId AND `exerciseId` = :exerciseId")
+    abstract suspend fun removeExercise(workoutId: Long, exerciseId: Long)
 
     // Finishing
 
@@ -451,6 +462,8 @@ data class WorkoutWithDay(
 data class WorkoutExercise(
     val exercise: Exercise,
     val sets: List<WorkoutSet>,
+    /** One of the workout's day's, listed even without sets, rather than added during the workout. */
+    val isInDay: Boolean = false,
 )
 
 /** A planned set as a workout starts with it. */

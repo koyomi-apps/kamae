@@ -202,7 +202,7 @@ nonisolated struct FigurePainter: Sendable {
         }
 
         // The far side, a little behind the near one.
-        let dumbbells = motion.gear(.dumbbells).filter { $0.on != "chest" }
+        let dumbbells = motion.gear(.dumbbells).filter { $0.on != "chest" && $0.on != "feet" }
         leg(LegShape(f.farLeg), c.far, far: true)
         arm(farArm, c.far, far: true)
         if !dumbbells.isEmpty, !dumbbells.contains(where: \.one) {
@@ -257,6 +257,11 @@ nonisolated struct FigurePainter: Sendable {
             fill(FigureShapes.capsule(at, bar, 2.6, 2.6), c.gear)
             plate(at, g.radius ?? 17)
         }
+        // A weight plate lying on the upper back, seen edge-on, as in weighted push-ups.
+        for g in motion.gear(.plate) where g.on == "back" {
+            let r = g.radius ?? 12
+            fill(FigureShapes.capsule(f.torso(37 - r, -11), f.torso(37 + r, -11), 2.6, 2.6), c.gear)
+        }
         // A front squat's bar rests on the front of the shoulders; drawn behind the head so the face stays clear.
         for g in motion.gear(.barbell) where g.on == "front" {
             plate(f.torso(50, 11) + Vec(5, 1), g.radius ?? 15)
@@ -306,14 +311,35 @@ nonisolated struct FigurePainter: Sendable {
         if motion.gear(.dumbbells).contains(where: { $0.on == "chest" }) {
             goblet()
         }
-        // A weight plate held upright in both hands, seen edge-on.
-        for g in motion.gear(.plate) {
-            let at = nearArm.grip, r = g.radius ?? 12
-            fill(FigureShapes.capsule(at - Vec(0, r), at + Vec(0, r), 2.6, 2.6), c.gear)
+        // A weight plate seen edge-on: held upright in both hands, or flat against the chest.
+        for g in motion.gear(.plate) where g.on != "back" {
+            let r = g.radius ?? 12
+            if g.on == "chest" {
+                fill(FigureShapes.capsule(f.torso(37 - r, 15.5), f.torso(37 + r, 15.5), 2.6, 2.6), c.gear)
+            } else {
+                let at = nearArm.grip
+                fill(FigureShapes.capsule(at - Vec(0, r), at + Vec(0, r), 2.6, 2.6), c.gear)
+            }
         }
 
         // The near side.
         leg(LegShape(f.nearLeg), c.body, far: false)
+        // A kettlebell hanging from a dip belt round the hips, in front of the thighs.
+        for g in motion.gear(.kettlebell) where g.on == "belt" {
+            let r = g.radius ?? 9.5, knot = f.torso(1, 10), top = knot + Vec(0, 14), bell = top + Vec(0, r + 3)
+            fill(FigureShapes.capsule(f.torso(2, -13.5), f.torso(2, 9.5), 1.8, 1.8), c.gear)
+            fill(FigureShapes.capsule(knot, top, 0.8, 0.8), c.gear)
+            fill(FigureShapes.capsule(top, bell, 2.6, 2.6), c.gear)
+            fill(FigureShapes.circle(bell, r), c.gear)
+            fill(FigureShapes.circle(bell - Vec(0, 1.6), r * 0.55), c.gearFace)
+        }
+        // A dumbbell squeezed between the feet, seen end-on like one in the hand.
+        for g in motion.gear(.dumbbells) where g.on == "feet" {
+            let l = f.nearLeg, at = l.ankle + Vec(6, 1).rotated(by: l.foot * .pi / 180)
+            fill(FigureShapes.hexagon(at, 8.6, turned: 30), c.gear)
+            fill(FigureShapes.hexagon(at, 6.0, turned: 30), c.gearFace)
+            fill(FigureShapes.circle(at, 2.4), c.body)
+        }
         arm(nearArm, c.body, far: false)
 
         // What the near hand holds, and machine pads in front of the legs.
@@ -333,7 +359,7 @@ nonisolated struct FigurePainter: Sendable {
             plate(at, g.radius ?? 17)
         }
         // A kettlebell carries on from the near hand, its bell beyond the grip.
-        for g in motion.gear(.kettlebell) {
+        for g in motion.gear(.kettlebell) where g.on != "belt" {
             let grip = nearArm.grip, d = (grip - nearArm.arm.elbow).unit, r = g.radius ?? 9.5
             let bell = grip + d * (r + 3)
             fill(FigureShapes.capsule(grip, bell, 2.6, 2.6), c.gear)

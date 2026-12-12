@@ -69,6 +69,7 @@
     <string name="workout">Workout</string>
     <string name="minimize_workout">Minimize workout</string>
     <string name="more_options">More options</string>
+    <string name="more_for">More for %1$s</string>
     <string name="discard_workout">Discard workout</string>
     <string name="discard_workout_question">Discard workout?</string>
     <string name="discard_workout_text">This workout and its sets will be removed. Your plan stays the same.</string>
@@ -135,6 +136,11 @@
     <string name="keep_as_skipped">Keep as skipped</string>
     <string name="remove_from_plan">Remove from plan</string>
     <string name="remove_from_workout">Remove from workout</string>
+    <string name="remove_exercise_question">Remove %1$s?</string>
+    <plurals name="remove_exercise_text">
+        <item quantity="one">Its set will be removed from this workout.</item>
+        <item quantity="other">Its %1$d sets will be removed from this workout.</item>
+    </plurals>
     <string name="add_to_day">Add to %s</string>
     <string name="only_this_workout">Only this workout</string>
 

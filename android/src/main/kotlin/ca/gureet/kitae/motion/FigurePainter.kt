@@ -235,7 +235,7 @@ class FigurePainter(
         stacksAndPosts()
 
         // The far side, a little behind the near one.
-        val dumbbells = motion.gear(Gear.Kind.Dumbbells).filter { it.on != "chest" }
+        val dumbbells = motion.gear(Gear.Kind.Dumbbells).filter { it.on != "chest" && it.on != "feet" }
         leg(LegShape(f.farLeg), c.far, far = true)
         arm(farArm, c.far, far = true)
         if (dumbbells.isNotEmpty() && dumbbells.none { it.one }) dumbbell(farArm, near = false)
@@ -276,6 +276,12 @@ class FigurePainter(
             val at = bar + Vec(-9.0, 2.5)
             fill(capsule(at, bar, 2.6, 2.6), c.gear)
             plate(at, g.radius ?: 17.0)
+        }
+        // A weight plate lying on the upper back, seen edge-on, as in weighted push-ups.
+        for (g in motion.gear(Gear.Kind.Plate)) {
+            if (g.on != "back") continue
+            val r = g.radius ?: 12.0
+            fill(capsule(f.torso(37 - r, -11.0), f.torso(37 + r, -11.0), 2.6, 2.6), c.gear)
         }
         // A front squat's bar rests on the front of the shoulders; drawn behind the head so the face stays clear.
         for (g in motion.gear(Gear.Kind.Barbell)) {
@@ -327,15 +333,42 @@ class FigurePainter(
             fill(capsule(mid - d * (g.length / 2), mid + d * (g.length / 2), h, h), c.prop)
         }
         if (motion.gear(Gear.Kind.Dumbbells).any { it.on == "chest" }) goblet()
-        // A weight plate held upright in both hands, seen edge-on.
+        // A weight plate seen edge-on: held upright in both hands, or flat against the chest.
         for (g in motion.gear(Gear.Kind.Plate)) {
-            val at = nearArm.grip
+            if (g.on == "back") continue
             val r = g.radius ?: 12.0
-            fill(capsule(at - Vec(0.0, r), at + Vec(0.0, r), 2.6, 2.6), c.gear)
+            if (g.on == "chest") {
+                fill(capsule(f.torso(37 - r, 15.5), f.torso(37 + r, 15.5), 2.6, 2.6), c.gear)
+            } else {
+                val at = nearArm.grip
+                fill(capsule(at - Vec(0.0, r), at + Vec(0.0, r), 2.6, 2.6), c.gear)
+            }
         }
 
         // The near side.
         leg(LegShape(f.nearLeg), c.body, far = false)
+        // A kettlebell hanging from a dip belt round the hips, in front of the thighs.
+        for (g in motion.gear(Gear.Kind.Kettlebell)) {
+            if (g.on != "belt") continue
+            val r = g.radius ?: 9.5
+            val knot = f.torso(1.0, 10.0)
+            val top = knot + Vec(0.0, 14.0)
+            val bell = top + Vec(0.0, r + 3)
+            fill(capsule(f.torso(2.0, -13.5), f.torso(2.0, 9.5), 1.8, 1.8), c.gear)
+            fill(capsule(knot, top, 0.8, 0.8), c.gear)
+            fill(capsule(top, bell, 2.6, 2.6), c.gear)
+            fill(circle(bell, r), c.gear)
+            fill(circle(bell - Vec(0.0, 1.6), r * 0.55), c.gearFace)
+        }
+        // A dumbbell squeezed between the feet, seen end-on like one in the hand.
+        for (g in motion.gear(Gear.Kind.Dumbbells)) {
+            if (g.on != "feet") continue
+            val l = f.nearLeg
+            val at = l.ankle + Vec(6.0, 1.0).rotated(l.foot * PI / 180)
+            fill(hexagon(at, 8.6, 30.0), c.gear)
+            fill(hexagon(at, 6.0, 30.0), c.gearFace)
+            fill(circle(at, 2.4), c.body)
+        }
         arm(nearArm, c.body, far = false)
 
         // What the near hand holds, and machine pads in front of the legs.
@@ -354,6 +387,7 @@ class FigurePainter(
         }
         // A kettlebell carries on from the near hand, its bell beyond the grip.
         for (g in motion.gear(Gear.Kind.Kettlebell)) {
+            if (g.on == "belt") continue
             val grip = nearArm.grip
             val d = (grip - nearArm.arm.elbow).unit
             val r = g.radius ?: 9.5

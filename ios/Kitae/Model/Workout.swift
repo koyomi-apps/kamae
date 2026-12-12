@@ -22,6 +22,9 @@ nonisolated struct WorkoutExercise: Identifiable, Hashable, Sendable {
     var id: Int64
     var exercise: Exercise
     var sets: [WorkoutSet]
+    /// One of the workout's day's, listed even without sets, rather than added during the
+    /// workout. Only the others can be taken out of it.
+    var isInDay = false
 }
 
 /// A workout in progress: the day's sets, which are done, and the rest timer.
@@ -152,6 +155,12 @@ final class Workout: Identifiable {
 
     func deleteSet(_ id: WorkoutSet.ID) {
         save { db in try Sessions.deleteSet(db, setID: id) }
+    }
+
+    /// Takes an exercise added to this workout out of it, with its sets.
+    func removeExercise(_ exerciseID: Exercise.ID) {
+        let sessionID = id
+        save { db in try Sessions.removeExercise(db, sessionID: sessionID, exerciseID: exerciseID) }
     }
 
     /// Reads the sets again, after the day's plan was edited.
