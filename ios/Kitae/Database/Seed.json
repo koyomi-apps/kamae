@@ -1506,6 +1506,198 @@
    "isIsometric": false,
    "usesWeight": true,
    "instructions": "Set the pad of a back extension bench just below your hips and hook your ankles under the roller.\nHold a weight plate against your chest, body straight from head to heels.\nLower your upper body by bending at the hips until you feel a stretch in your hamstrings.\nRaise yourself until your body is straight again, squeezing your glutes, without arching past it."
+  },
+  {
+   "key": "barbell-floor-press",
+   "name": "Floor Press",
+   "target": "Chest",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Lie on your back on the floor under a barbell in a rack set low, knees bent and feet flat.\nUnrack the bar and hold it over your chest with straight arms, hands a little wider than your shoulders.\nLower the bar until your upper arms rest on the floor, elbows about 45 degrees from your body.\nPause for a moment, then press the bar back up until your arms are straight."
+  },
+  {
+   "key": "plate-svend-press",
+   "name": "Svend Press",
+   "target": "Chest",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Stand tall holding one or two weight plates between your palms in front of your chest.\nSqueeze the plates together hard, as if trying to crush them.\nKeep squeezing as you press the plates straight out until your arms are straight at chest height.\nBring them back to your chest slowly without letting the squeeze go."
+  },
+  {
+   "key": "dumbbell-y-raises",
+   "name": "Y-Raises",
+   "target": "Shoulders",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Lie face down on a bench set to a low incline, holding a light dumbbell in each hand with your arms hanging down.\nWith your thumbs up and a slight bend in your elbows, raise your arms forward and out into a Y.\nLift until your arms are in line with your body, pulling your shoulder blades down.\nLower slowly. Use light weights: the movement matters more than the load."
+  },
+  {
+   "key": "dumbbell-lu-raises",
+   "name": "Lu Raises",
+   "target": "Shoulders",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Stand tall holding a light dumbbell or plate in each hand at your sides, thumbs pointing forward.\nWith your arms almost straight, raise them out to your sides.\nKeep going past shoulder height until your hands meet overhead.\nLower slowly the same way, without shrugging or leaning back."
+  },
+  {
+   "key": "dumbbell-cross-body-hammer-curls",
+   "name": "Cross-Body Hammer Curls",
+   "target": "Biceps",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Stand tall with a dumbbell in each hand at your sides, palms facing in.\nKeeping your palm facing in, curl one dumbbell up and across your body towards the opposite shoulder.\nSqueeze at the top, then lower it slowly until your arm is straight.\nKeep your upper arm close to your side and repeat with the other arm."
+  },
+  {
+   "key": "barbell-drag-curls",
+   "name": "Drag Curls",
+   "target": "Biceps",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Stand tall holding a barbell in front of your thighs with an underhand grip, hands shoulder-width apart.\nPull your elbows back as you curl, dragging the bar up along your body.\nStop when the bar reaches the bottom of your chest, with your elbows behind you.\nLower the bar slowly the same way, keeping it close to your body."
+  },
+  {
+   "key": "barbell-jm-press",
+   "name": "JM Press",
+   "target": "Triceps",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Lie on a flat bench holding a barbell over your chest with a grip a little narrower than your shoulders.\nBend your elbows and let the bar come down and back towards your chin, elbows pointing towards your feet.\nStop a few inches above your throat, with your forearms close to your upper arms.\nPress the bar back up by straightening your elbows. Start light, as it's an awkward movement at first."
+  },
+  {
+   "key": "single-arm-cable-pushdowns",
+   "name": "Single-Arm Cable Pushdowns",
+   "target": "Triceps",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Stand facing a high cable with a single handle, holding it in one hand with your elbow bent and tucked at your side.\nPush the handle down until your arm is straight, keeping your elbow pinned in place.\nSqueeze your triceps, then let the handle rise slowly until your forearm passes level.\nFinish your reps, then repeat on the other side."
+  },
+  {
+   "key": "machine-pullovers",
+   "name": "Machine Pullovers",
+   "target": "Lats",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Sit in the pullover machine with your back against the pad and set the seat so your shoulders line up with the machine's pivot.\nRest your elbows or forearms on the pads with your arms raised overhead.\nPull the pads down in an arc in front of you until they reach your stomach.\nLet them rise slowly back overhead until you feel a stretch in your lats."
+  },
+  {
+   "key": "machine-lat-pulldowns",
+   "name": "Machine Lat Pull-down",
+   "target": "Lats",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Sit in a plate-loaded pull-down machine with your thighs under the pads and grab the handles overhead.\nPull your shoulder blades down, then pull the handles down to your upper chest, leading with your elbows.\nSqueeze your lats at the bottom, keeping your chest up.\nLet the handles rise slowly until your arms are straight."
+  },
+  {
+   "key": "landmine-meadows-rows",
+   "name": "Meadows Rows",
+   "target": "UpperBack",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Stand side-on to a landmine bar, staggered, with your front foot near the end of the bar.\nHinge forward and grab the end of the bar overhand with the hand nearer to it, resting your other forearm on your front knee.\nRow the bar up and back towards your hip, driving your elbow high.\nLower it slowly until your arm is straight, then repeat on the other side."
+  },
+  {
+   "key": "machine-high-rows",
+   "name": "Machine High Rows",
+   "target": "UpperBack",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Sit in the high row machine with your chest against the pad and set the seat so the handles are above and in front of you.\nGrab the handles with your arms reaching up and forward.\nPull the handles down and back towards your sides, squeezing your shoulder blades together.\nLet them return slowly until your arms are straight."
+  },
+  {
+   "key": "smith-machine-shrugs",
+   "name": "Smith Machine Shrugs",
+   "target": "Traps",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Stand in a Smith machine with the bar at mid-thigh height and grab it just outside your legs.\nUnhook the bar and stand tall with your arms straight.\nLift your shoulders straight up towards your ears as high as they go.\nHold for a moment at the top, then lower slowly. Don't roll your shoulders."
+  },
+  {
+   "key": "cable-shrugs",
+   "name": "Cable Shrugs",
+   "target": "Traps",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Stand facing a low cable with a straight bar attached, holding it in front of your thighs with straight arms.\nStep back slightly so the cable pulls a little forward.\nLift your shoulders straight up towards your ears as high as they go.\nHold for a moment, then lower slowly, keeping your arms straight."
+  },
+  {
+   "key": "pendulum-squats",
+   "name": "Pendulum Squats",
+   "target": "Quads",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Stand on the pendulum squat's platform with your back against the pad and your shoulders under the pads.\nRelease the safety and bend your knees, letting the pad swing down and back as you go deep.\nLet your knees travel forward over your toes while your back stays against the pad.\nPush through your feet to stand back up, stopping just short of locking out."
+  },
+  {
+   "key": "belt-squats",
+   "name": "Belt Squats",
+   "target": "Quads",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Put on a dip belt or a belt squat machine's belt, with the weight hanging between your legs.\nStand on two raised platforms with your feet a little wider than your shoulders, holding the machine's rails or your hips.\nSquat down by bending your knees and hips, keeping your chest up, as deep as you comfortably can.\nPush through your feet to stand back up. Your back carries no load, so it's good for the legs alone."
+  },
+  {
+   "key": "sissy-squats",
+   "name": "Sissy Squats",
+   "target": "Quads",
+   "isIsometric": false,
+   "usesWeight": false,
+   "instructions": "Stand tall holding something sturdy beside you for balance, feet hip-width apart.\nRise onto the balls of your feet and push your knees forward, leaning back so your body is straight from knees to head.\nLower yourself until your knees are well bent and you feel a deep stretch in your quads.\nPush back up with your quads, keeping your hips straight. Hold a plate to your chest to make it harder."
+  },
+  {
+   "key": "glute-ham-raises",
+   "name": "Glute-Ham Raises",
+   "target": "Hamstrings",
+   "isIsometric": false,
+   "usesWeight": false,
+   "instructions": "Set up in a glute-ham developer with your thighs on the pad, knees just behind it and your feet against the plate.\nStart with your body straight from knees to head, upright.\nLower yourself forward slowly until your body is level with the floor, keeping your hips straight.\nPull yourself back up with your hamstrings, pressing your toes into the plate."
+  },
+  {
+   "key": "smith-machine-hip-thrusts",
+   "name": "Smith Machine Hip Thrusts",
+   "target": "Glutes",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Sit on the floor with your upper back against a bench placed in a Smith machine, the bar over your hips with a pad.\nPlant your feet flat, about hip-width apart, with your knees bent, and unhook the bar.\nDrive through your heels to lift your hips until your body is straight from shoulders to knees.\nSqueeze your glutes at the top, then lower with control. Keep your chin tucked."
+  },
+  {
+   "key": "dumbbell-curtsy-lunges",
+   "name": "Curtsy Lunges",
+   "target": "Glutes",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Stand tall with a dumbbell in each hand at your sides, feet hip-width apart.\nStep one foot behind you and across, past your other foot, as in a curtsy.\nBend both knees to lower yourself until your front thigh is about level with the floor.\nPush through your front foot to stand back up, then repeat on the other side."
+  },
+  {
+   "key": "donkey-calf-raises",
+   "name": "Donkey Calf Raises",
+   "target": "Calves",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Stand with the balls of your feet on a raised step and bend forward at the hips, resting your forearms on a bench or the machine's pad.\nKeep your back flat and your legs almost straight, with the weight on your hips if the machine has a pad.\nRise up onto your toes as high as you can.\nLower your heels slowly below the step until you feel a stretch in your calves."
+  },
+  {
+   "key": "dragon-flags",
+   "name": "Dragon Flags",
+   "target": "Core",
+   "isIsometric": false,
+   "usesWeight": false,
+   "instructions": "Lie on your back on a bench and grab its sides or something sturdy behind your head.\nLift your legs and hips until your body is straight from your shoulders to your feet, resting only on your upper back.\nLower your body slowly as one straight piece, without bending at the hips.\nStop just above the bench, then raise yourself back up. Bend your knees to make it easier."
+  },
+  {
+   "key": "l-sit",
+   "name": "L-Sit",
+   "target": "Core",
+   "isIsometric": true,
+   "usesWeight": false,
+   "instructions": "Sit between parallettes or on the floor with your legs straight in front of you and your hands beside your hips.\nPress down through your hands to lift your hips and legs off the floor, shoulders pushed down.\nHold your legs straight and level with the floor, your body in an L.\nBend your knees to your chest if your legs won't stay up straight."
+  },
+  {
+   "key": "copenhagen-plank",
+   "name": "Copenhagen Plank",
+   "target": "Core",
+   "isIsometric": true,
+   "usesWeight": false,
+   "instructions": "Lie on your side with your top foot or knee on a bench and your bottom leg underneath it.\nProp yourself up on your forearm, elbow under your shoulder.\nLift your hips until your body is straight, holding yourself up with your top leg, and lift your bottom leg to meet the bench.\nHold without letting your hips drop, then repeat on the other side. Rest your knee on the bench to make it easier."
   }
  ],
  "plans": [
