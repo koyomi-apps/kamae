@@ -169,9 +169,10 @@ class ScreensTest {
     @Test
     fun swipingASetAwayDeletesIt() {
         show(Samples.emptyWorkoutDone)
-        val row = compose.onNodeWithContentDescription("Set 01 options").fetchSemanticsNode().boundsInRoot
+        // From the set's done button, at the end of its row, to the other side of the screen.
+        val done = compose.onNodeWithContentDescription("Mark set 01", substring = true).fetchSemanticsNode().boundsInRoot
         compose.onRoot().performTouchInput {
-            swipe(Offset(width - 24f, row.center.y), Offset(24f, row.center.y), durationMillis = 400)
+            swipe(done.center, Offset(24f, done.center.y), durationMillis = 400)
         }
         compose.waitForIdle()
         assertEquals(listOf("deleteSet 200"), actions.calls)

@@ -369,7 +369,8 @@ struct AppModelTests {
         workout.addExercise(ids[0])
         workout.addExercise(ids[1])
         workout.addSet(to: ids[0])
-        #expect(workout.exercises.allSatisfy { !$0.isInDay })
+        let added = workout.exercises.filter { !$0.isInDay }.count
+        #expect(added == 2)
 
         workout.removeExercise(ids[0])
         #expect(workout.exercises.map(\.id) == [ids[1]])
@@ -380,8 +381,9 @@ struct AppModelTests {
         let day = try #require(model.selectedDay)
         model.startWorkout(day)
         let workout = try #require(model.workout)
-        #expect(!workout.exercises.isEmpty)
-        #expect(workout.exercises.allSatisfy(\.isInDay))
+        let ofDay = workout.exercises.filter { $0.isInDay }.count
+        #expect(ofDay > 0)
+        #expect(ofDay == workout.exercises.count)
     }
 
     @Test func anEmptyWorkoutLeavesThePlanAsItIs() throws {
