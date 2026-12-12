@@ -194,7 +194,7 @@ class BackupsTest : DatabaseFileTest() {
             val contents = Backups.open(zip("kenko_database" to file.readBytes()), subfolder("open-$version").toString(), JavaZip)
             // Restored, it's brought up to date, with all of Kitae's exercises.
             Backups.install(contents, file.toString())
-            open().apply { assertEquals(179, keys().size) }.close()
+            open().apply { assertEquals(203, keys().size) }.close()
         }
     }
 
@@ -239,7 +239,7 @@ class BackupsTest : DatabaseFileTest() {
         val fresh = open()
         assertNull(fresh.plans().currentId())
         assertTrue(history(fresh).isEmpty())
-        assertEquals(179, fresh.keys().size)
+        assertEquals(203, fresh.keys().size)
         fresh.close()
     }
 

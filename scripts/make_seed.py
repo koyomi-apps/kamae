@@ -106,6 +106,13 @@ WEIGHTLESS = {
 }
 
 
+# Starter exercises Kitae calls by another name than Kitae for Android's database, by key.
+# `ExerciseLibrary.formerNames` in the shared module renames them in existing databases.
+NAMES = {
+    "behind-the-back-cable-curls": "Bayesian Curls",
+}
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -117,7 +124,7 @@ def main() -> None:
         exercise = {
             "id": row["id"],
             "key": KEYS[row["id"]],
-            "name": row["name"],
+            "name": NAMES.get(KEYS[row["id"]], row["name"]),
             "target": row["target"],
             "isIsometric": bool(row["isIsometric"]),
             "usesWeight": KEYS[row["id"]] not in WEIGHTLESS,

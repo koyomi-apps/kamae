@@ -101,7 +101,7 @@ data class ExerciseEnergy(
         "barbell-bent-over-rows" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.1), // Bent-over Rows
         "chest-supported-dumbbell-rows" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.05, loadFactor = 2.0), // Chest-Supported Rows
         "leg-extensions" to ExerciseEnergy(perKilogram = LEG_MACHINE, bodyShare = 0.05), // Leg Extensions
-        "behind-the-back-cable-curls" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.01, sides = 2.0), // Behind-the-Back Bicep Curls
+        "behind-the-back-cable-curls" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.01, sides = 2.0), // Bayesian Curls
         "smith-machine-squats" to ExerciseEnergy(perKilogram = SQUAT, bodyShare = 0.85), // Smith-Squats
         "cable-lateral-raises" to ExerciseEnergy(perKilogram = RAISE, bodyShare = 0.015, sides = 2.0), // Cable Lateral Raises
         "barbell-upright-rows" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.04), // Upright Rows
@@ -288,6 +288,32 @@ data class ExerciseEnergy(
         "weighted-decline-sit-ups" to ExerciseEnergy(perKilogram = CORE * 1.6, bodyShare = 0.5, loadFactor = 1.3), // Weighted Decline Sit-ups
         "weighted-hanging-leg-raises" to ExerciseEnergy(perKilogram = 0.012, bodyShare = 0.35, loadFactor = 2.0), // Weighted Hanging Leg Raises
         "weighted-back-extensions" to ExerciseEnergy(perKilogram = HINGE, bodyShare = 0.5, loadFactor = 1.3), // Weighted Back Extensions
+        // The second batch for issue #46, each costed like the movement it's closest to.
+        "barbell-floor-press" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.04), // Floor Press
+        "plate-svend-press" to ExerciseEnergy(perKilogram = RAISE, bodyShare = 0.03), // Svend Press
+        "dumbbell-y-raises" to ExerciseEnergy(perKilogram = RAISE, bodyShare = 0.03, loadFactor = 2.0), // Y-Raises
+        "dumbbell-lu-raises" to ExerciseEnergy(perKilogram = RAISE, bodyShare = 0.04, loadFactor = 2.0), // Lu Raises
+        "dumbbell-cross-body-hammer-curls" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.02, sides = 2.0), // Cross-Body Hammer Curls
+        "barbell-drag-curls" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.02), // Drag Curls
+        "barbell-jm-press" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.05), // JM Press
+        "single-arm-cable-pushdowns" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.01, sides = 2.0), // Single-Arm Cable Pushdowns
+        "machine-pullovers" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.02), // Machine Pullovers
+        "machine-lat-pulldowns" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.05), // Machine Lat Pull-down
+        "landmine-meadows-rows" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.05, sides = 2.0), // Meadows Rows
+        "machine-high-rows" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.05), // Machine High Rows
+        "smith-machine-shrugs" to ExerciseEnergy(perKilogram = 0.007, bodyShare = 0.0), // Smith Machine Shrugs
+        "cable-shrugs" to ExerciseEnergy(perKilogram = 0.007, bodyShare = 0.0), // Cable Shrugs
+        "pendulum-squats" to ExerciseEnergy(perKilogram = SQUAT, bodyShare = 0.7, loadFactor = 0.7), // Pendulum Squats
+        // The weight hangs from the hips, so it travels as far as the body's middle.
+        "belt-squats" to ExerciseEnergy(perKilogram = SQUAT, bodyShare = 0.85), // Belt Squats
+        "sissy-squats" to ExerciseEnergy(perKilogram = SQUAT, bodyShare = 0.6), // Sissy Squats
+        "glute-ham-raises" to ExerciseEnergy(perKilogram = SQUAT * 0.7, bodyShare = 0.85), // Glute-Ham Raises
+        "smith-machine-hip-thrusts" to ExerciseEnergy(perKilogram = 0.007, bodyShare = 0.4), // Smith Machine Hip Thrusts
+        "dumbbell-curtsy-lunges" to ExerciseEnergy(perKilogram = SQUAT, bodyShare = 0.85, loadFactor = 2.0), // Curtsy Lunges
+        "donkey-calf-raises" to ExerciseEnergy(perKilogram = CALF, bodyShare = 1.0), // Donkey Calf Raises
+        "dragon-flags" to ExerciseEnergy(perKilogram = CORE * 1.6, bodyShare = 0.6), // Dragon Flags
+        "l-sit" to ExerciseEnergy(perKilogram = 0.0, bodyShare = 0.0, holdMETs = 3.5), // L-Sit
+        "copenhagen-plank" to ExerciseEnergy(perKilogram = 0.0, bodyShare = 0.0, sides = 2.0, holdMETs = 3.0), // Copenhagen Plank
         )
 
         /**
