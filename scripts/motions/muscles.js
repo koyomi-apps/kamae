@@ -195,7 +195,7 @@ const EXERCISES = {
     'barbell-bent-over-rows': ['Bent-over Rows', 'lats upperBack', 'traps rearDelts biceps lowerBack'],
     'chest-supported-dumbbell-rows': ['Chest-Supported Rows', 'upperBack lats', 'traps rearDelts biceps'],
     'leg-extensions': ['Leg Extensions', 'quads', ''],
-    'behind-the-back-cable-curls': ['Behind-the-Back Bicep Curls', 'biceps', 'forearms'],
+    'behind-the-back-cable-curls': ['Bayesian Curls', 'biceps', 'forearms'],
     'smith-machine-squats': ['Smith-Squats', 'quads glutes', 'adductors hamstrings'],
     'cable-lateral-raises': ['Cable Lateral Raises', 'sideDelts', 'frontDelts traps'],
     'barbell-upright-rows': ['Upright Rows', 'sideDelts traps', 'frontDelts biceps'],

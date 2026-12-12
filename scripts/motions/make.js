@@ -448,7 +448,7 @@ const motions = [
     to: { ...stand, lean: -1, arm: { upper: 12, bend: 128 } },
   },
   {
-    key: 'behind-the-back-cable-curls', name: 'Behind-the-Back Bicep Curls', timing: [0.1, 0.42, 0.52, 0.95], shift: 16,
+    key: 'behind-the-back-cable-curls', name: 'Bayesian Curls', timing: [0.1, 0.42, 0.52, 0.95], shift: 16,
     gear: [{ kind: 'post', from: [-62, -2], to: [-62, -196], width: 7 }, { kind: 'cable', from: [-62, -20], handle: 'single' }],
     from: { ...stand, arm: { upper: -16, bend: 4 }, farArm: { upper: 2, bend: 6 } },
     to: { ...stand, arm: { upper: -16, bend: 118 }, farArm: { upper: 2, bend: 6 } },

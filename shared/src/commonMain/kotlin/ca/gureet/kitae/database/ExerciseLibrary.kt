@@ -61,6 +61,34 @@ internal object ExerciseLibrary {
             }
             connection.execute("INSERT OR IGNORE INTO `exercise_library` (`key`) VALUES (?)", exercise.key)
         }
+        rename(connection, library)
+    }
+
+    /**
+     * Kitae's exercises that have had another name, by library key: the names they had before.
+     * Bayesian Curls were called Behind-the-Back Bicep Curls until 1.0 (7) and Android 0.9.4.
+     */
+    val formerNames: Map<String, List<String>> = mapOf(
+        "behind-the-back-cable-curls" to listOf("Behind-the-Back Bicep Curls"),
+    )
+
+    /**
+     * Gives Kitae's renamed exercises their new names, where they still have a former one. One
+     * people renamed keeps their name, and none is renamed to a name another exercise has.
+     */
+    private fun rename(connection: SQLiteConnection, library: List<Seed.Exercise>) {
+        for (exercise in library) {
+            for (former in formerNames[exercise.key].orEmpty()) {
+                connection.execute(
+                    "UPDATE `exercises` SET `name` = ? WHERE `libraryKey` = ? AND `name` = ? " +
+                        "AND NOT EXISTS (SELECT 1 FROM `exercises` WHERE `name` = ? COLLATE NOCASE)",
+                    exercise.name,
+                    exercise.key,
+                    former,
+                    exercise.name,
+                )
+            }
+        }
     }
 
     private class SameName(val id: Long, val hasKey: Boolean)

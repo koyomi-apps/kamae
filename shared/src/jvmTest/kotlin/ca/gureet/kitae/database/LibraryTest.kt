@@ -115,6 +115,44 @@ class LibraryTest : DatabaseFileTest() {
         again.close()
     }
 
+    @Test
+    fun renamedExercisesTakeTheirNewNames() = runBlocking {
+        val database = open()
+        // A database from before the rename, and an exercise someone renamed themselves.
+        database.change("UPDATE exercises SET name = 'Behind-the-Back Bicep Curls' WHERE libraryKey = 'behind-the-back-cable-curls'")
+        database.change("UPDATE exercises SET name = 'My Curls' WHERE libraryKey = 'dumbbell-curls'")
+        database.close()
+        val again = open()
+        assertEquals(
+            listOf("Bayesian Curls"),
+            again.texts("SELECT name FROM exercises WHERE libraryKey = 'behind-the-back-cable-curls'"),
+        )
+        assertEquals(listOf("My Curls"), again.texts("SELECT name FROM exercises WHERE libraryKey = 'dumbbell-curls'"))
+        // Someone's own name stays theirs, even a former one.
+        again.change("UPDATE exercises SET name = 'Cable Curls Behind' WHERE libraryKey = 'behind-the-back-cable-curls'")
+        again.close()
+        val third = open()
+        assertEquals(
+            listOf("Cable Curls Behind"),
+            third.texts("SELECT name FROM exercises WHERE libraryKey = 'behind-the-back-cable-curls'"),
+        )
+        third.close()
+    }
+
+    @Test
+    fun aRenameDoesNotTakeAnotherExercisesName() = runBlocking {
+        val database = open()
+        database.change("UPDATE exercises SET name = 'Behind-the-Back Bicep Curls' WHERE libraryKey = 'behind-the-back-cable-curls'")
+        database.change("INSERT INTO exercises (name, target, isIsometric) VALUES ('bayesian curls', 'Biceps', 0)")
+        database.close()
+        val again = open()
+        assertEquals(
+            listOf("Behind-the-Back Bicep Curls"),
+            again.texts("SELECT name FROM exercises WHERE libraryKey = 'behind-the-back-cable-curls'"),
+        )
+        again.close()
+    }
+
     private companion object {
         const val VERSION_10_HASH = "a8dd8c0661148678f11cce771546f37e"
     }

@@ -101,7 +101,7 @@ data class ExerciseEnergy(
         "barbell-bent-over-rows" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.1), // Bent-over Rows
         "chest-supported-dumbbell-rows" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.05, loadFactor = 2.0), // Chest-Supported Rows
         "leg-extensions" to ExerciseEnergy(perKilogram = LEG_MACHINE, bodyShare = 0.05), // Leg Extensions
-        "behind-the-back-cable-curls" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.01, sides = 2.0), // Behind-the-Back Bicep Curls
+        "behind-the-back-cable-curls" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.01, sides = 2.0), // Bayesian Curls
         "smith-machine-squats" to ExerciseEnergy(perKilogram = SQUAT, bodyShare = 0.85), // Smith-Squats
         "cable-lateral-raises" to ExerciseEnergy(perKilogram = RAISE, bodyShare = 0.015, sides = 2.0), // Cable Lateral Raises
         "barbell-upright-rows" to ExerciseEnergy(perKilogram = ARMS, bodyShare = 0.04), // Upright Rows

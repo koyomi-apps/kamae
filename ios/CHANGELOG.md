@@ -5,6 +5,7 @@ What's new in each build of Kamae for iPhone, called Kitae until November 2026. 
 ## 1.0 (7) · not released yet
 
 - **24 more exercises,** for 203 in all: Floor Press, Svend Press, Y-Raises, Lu Raises, Cross-Body Hammer Curls, Drag Curls, JM Press, Single-Arm Cable Pushdowns, Machine Pullovers, Machine Lat Pull-down, Meadows Rows, Machine High Rows, Smith Machine Shrugs, Cable Shrugs, Pendulum Squats, Belt Squats, Sissy Squats, Glute-Ham Raises, Smith Machine Hip Thrusts, Curtsy Lunges, Donkey Calf Raises, Dragon Flags, L-Sit and Copenhagen Plank, each with its steps, muscles, animation and energy estimate. Asked for in issue #46.
+- **Behind-the-Back Bicep Curls are now Bayesian Curls,** their usual name. Unless you've renamed them yourself, they change name on their own, with their workouts.
 
 ## 1.0 (6) · 2026-12-12
 
