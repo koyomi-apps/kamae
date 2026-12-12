@@ -17,6 +17,8 @@ struct WorkoutView: View {
     /// The workout's plan, being edited over the workout.
     @State private var editing: PlanEditor?
     @State private var addsExercise = false
+    /// The exercise its ⋯ is asking to take out of the workout.
+    @State private var removing: WorkoutExercise?
 
     var body: some View {
         NavigationStack {
@@ -53,6 +55,18 @@ struct WorkoutView: View {
                 Button("Discard workout", role: .destructive) { model.discardWorkout() }
             } message: {
                 Text("This workout and its sets will be removed. Your plan stays the same.")
+            }
+            .confirmationDialog(
+                "Remove \(removing?.exercise.name ?? "exercise")?",
+                isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
+                titleVisibility: .visible,
+                presenting: removing
+            ) { exercise in
+                Button("Remove from workout", role: .destructive) { workout.removeExercise(exercise.id) }
+            } message: { exercise in
+                Text(exercise.sets.count == 1
+                     ? "Its set will be removed from this workout."
+                     : "Its \(exercise.sets.count) sets will be removed from this workout.")
             }
             .navigationDestination(item: $editing) { editor in
                 PlanEditView(editor: editor)
@@ -124,6 +138,23 @@ struct WorkoutView: View {
                     }
                 }
                 Spacer()
+                // Exercises added during the workout can be taken out again; the day's are
+                // changed in the plan.
+                if !exercise.isInDay {
+                    Menu {
+                        Button("Remove from workout", systemImage: "trash", role: .destructive) {
+                            focus = nil
+                            removing = exercise
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis")
+                            .font(.system(size: 17, weight: .bold))
+                            .foregroundStyle(.inkSoft)
+                            .frame(width: 44, height: 44)
+                            .contentShape(.rect)
+                    }
+                    .accessibilityLabel("More for \(exercise.exercise.name)")
+                }
                 Button {
                     focus = nil
                     workout.addSet(to: exercise.id)
@@ -160,6 +191,10 @@ struct WorkoutView: View {
                         optionsFor = SetOptionsTarget(id: set.id)
                     }
                 )
+                .swipeToDelete {
+                    focus = nil
+                    workout.deleteSet(set.id)
+                }
             }
         }
     }

@@ -1348,6 +1348,68 @@ const motions = [
     from: { ...fstand, lean: -4, arm: { upper: 0, bend: 2 }, otherArm: { hand: [8, 17], on: 'torso', elbow: -1 } },
     to: { ...fstand, lean: 22, arm: { upper: 0, bend: 2 }, otherArm: { hand: [8, 17], on: 'torso', elbow: -1 } },
   },
+
+  // Weighted versions of bodyweight exercises: the same movement, with the weight where it's carried.
+  {
+    key: 'weighted-pull-ups', name: 'Weighted Pull-ups', timing: [0.1, 0.45, 0.55, 0.95], zoom: 0.78, shift: 0,
+    gear: [...pullUpBar, { kind: 'kettlebell', on: 'belt' }],
+    from: { hip: [11.5, -117.3], lean: -6, head: -4, ...hangLegs, arm: { hand: [6, -221.5], scale: 0.9, elbow: 1 } },
+    to: { hip: [7, -168], lean: -12, head: -18, ...hangLegs, arm: { hand: [6, -221.5], scale: 0.9, elbow: 1 } },
+  },
+  {
+    key: 'weighted-chin-ups', name: 'Weighted Chin-ups', timing: [0.1, 0.45, 0.55, 0.95], zoom: 0.78, shift: 0,
+    gear: [...pullUpBar, { kind: 'kettlebell', on: 'belt' }],
+    from: { hip: [11.5, -117.3], lean: -6, head: -4, ...hangLegs, arm: { hand: [6, -221.5], scale: 0.9, elbow: 1 } },
+    to: { hip: [7, -168], lean: -12, head: -18, ...hangLegs, arm: { hand: [6, -221.5], scale: 0.9, elbow: 1 } },
+  },
+  {
+    key: 'weighted-dips', name: 'Weighted Dips', timing: [0.1, 0.48, 0.56, 0.95], zoom: 0.86, shift: 14,
+    gear: [{ kind: 'post', from: [2, -2], to: [2, -112], width: 5 }, { kind: 'bar', at: [2, -112] }, { kind: 'kettlebell', on: 'belt' }],
+    from: { hip: [-8.7, -128.5], lean: 8, head: 4, ...dipLegs, arm: { hand: [1, -118.5], elbow: -1 } },
+    to: { hip: [-20.8, -100.3], lean: 18, head: 10, ...dipLegs, arm: { hand: [1, -118.5], elbow: -1 } },
+  },
+  {
+    key: 'weighted-push-ups', name: 'Weighted Push-ups', timing: [0.1, 0.5, 0.58, 0.95], shift: -8, shadow: [10, 0], shadowWidth: 80,
+    gear: [{ kind: 'plate', on: 'back' }],
+    from: { hip: lineHip(PUSHUP_TOES, 72), lean: 72, thigh: 252, shin: 252, foot: 72, arm: { hand: [74, -5], elbow: 1 } },
+    to: { hip: lineHip(PUSHUP_TOES, 88), lean: 88, thigh: 268, shin: 268, foot: 88, arm: { hand: [74, -5], elbow: 1 } },
+  },
+  {
+    key: 'weighted-plank', name: 'Weighted Plank', timing: [0.06, 0.28, 0.9, 0.98], seconds: 4, shift: -2, shadow: [4, 0], shadowWidth: 82,
+    gear: [{ kind: 'plate', on: 'back' }],
+    from: { hip: [25.1, -23.7], lean: 68.5, thigh: 248.4, shin: 300, foot: 160, arm: { upper: 0, bend: 90 } },
+    to: { hip: lineHip(PLANK_TOES, 82.1), lean: 82.1, thigh: 262.1, shin: 262.1, foot: 82.1, arm: { upper: 0, bend: 90 } },
+  },
+  {
+    key: 'weighted-sit-ups', name: 'Weighted Sit-ups', timing: [0.1, 0.48, 0.56, 0.95], shift: 6, shadow: [-6, 0], shadowWidth: 70,
+    gear: [{ kind: 'plate', on: 'chest' }],
+    from: { ...floorLie, lean: -90, head: -88, arm: { hand: [37, 19], on: 'torso', scale: 0.8, elbow: -1 } },
+    to: { ...floorLie, lean: -24, curl: 18, head: -2, arm: { hand: [37, 19], on: 'torso', scale: 0.8, elbow: -1 } },
+  },
+  {
+    key: 'weighted-crunches', name: 'Weighted Crunches', timing: [0.1, 0.45, 0.55, 0.95], shift: 6, shadow: [-6, 0], shadowWidth: 70,
+    gear: [{ kind: 'plate', on: 'chest' }],
+    from: { ...floorLie, lean: -90, head: -88, arm: { hand: [37, 19], on: 'torso', scale: 0.8, elbow: -1 } },
+    to: { ...floorLie, lean: -90, curl: 34, head: -40, arm: { hand: [37, 19], on: 'torso', scale: 0.8, elbow: -1 } },
+  },
+  {
+    key: 'weighted-decline-sit-ups', name: 'Weighted Decline Sit-ups', timing: [0.1, 0.48, 0.56, 0.95], shift: 8,
+    gear: [...declineBench, { kind: 'plate', on: 'chest' }],
+    from: { ...declineSitUp, lean: -120, head: -116, arm: { hand: [37, 19], on: 'torso', scale: 0.8, elbow: -1 } },
+    to: { ...declineSitUp, lean: -18, curl: 14, head: -4, arm: { hand: [37, 19], on: 'torso', scale: 0.8, elbow: -1 } },
+  },
+  {
+    key: 'weighted-hanging-leg-raises', name: 'Weighted Hanging Leg Raises', timing: [0.1, 0.48, 0.56, 0.95], zoom: 0.78, shift: -34,
+    gear: [...pullUpBar, { kind: 'dumbbells', on: 'feet' }],
+    from: { hip: [11.5, -117.3], lean: -6, head: -4, thigh: 182, shin: 182, foot: 2, arm: { hand: [6, -221.5], scale: 0.9, elbow: 1 } },
+    to: { hip: [6, -120.5], lean: -16, head: -8, thigh: 92, shin: 94, foot: -86, arm: { hand: [6, -221.5], scale: 0.9, elbow: 1 } },
+  },
+  {
+    key: 'weighted-back-extensions', name: 'Weighted Back Extensions', timing: [0.1, 0.5, 0.58, 0.95], shift: 4,
+    gear: [...extensionBench, { kind: 'plate', on: 'chest' }],
+    from: { ...backExtension, lean: 45, head: 45, arm: { hand: [37, 19], on: 'torso', elbow: 1 } },
+    to: { ...backExtension, lean: 135, head: 145, arm: { hand: [37, 19], on: 'torso', elbow: 1 } },
+  },
 ];
 
 const out = process.argv[2] || require('path').join(__dirname, '../../ios/Kitae/Exercises/Motion/ExerciseMotions.json');

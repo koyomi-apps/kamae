@@ -25,7 +25,7 @@ import org.robolectric.annotation.Config
 
 /**
  * Every animation drawn at its start, the middle of its move, its end and as the still picture,
- * as scripts/motions/sheet.js draws them. Two sheets of the ones that use each kind of gear are
+ * as scripts/motions/sheet.js draws them. Three sheets of the ones that use each kind of gear are
  * saved under build/outputs/roborazzi, to set beside sheet.js's pictures of the same keys.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -74,6 +74,7 @@ class FiguresTest {
     fun sheets() {
         sheet("figures-1", FIRST_SHEET)
         sheet("figures-2", SECOND_SHEET)
+        sheet("figures-3", THIRD_SHEET)
     }
 
     private fun sheet(name: String, keys: List<String>) {
@@ -108,6 +109,11 @@ class FiguresTest {
             "leg-press-calf-raises", "kettlebell-swings", "machine-hip-abductions", "assisted-dips", "russian-twists",
             "barbell-decline-bench-press", "lying-leg-curls", "machine-hip-thrusts", "seated-calf-raises", "leg-extensions",
             "t-bar-rows", "trap-bar-deadlift", "ab-wheel-rollouts",
+        )
+        /** Weights carried on the body: a dip belt, a plate on the back or chest, a dumbbell between the feet. */
+        val THIRD_SHEET = listOf(
+            "weighted-pull-ups", "weighted-dips", "weighted-push-ups", "weighted-plank", "weighted-sit-ups",
+            "weighted-back-extensions", "weighted-hanging-leg-raises",
         )
     }
 }

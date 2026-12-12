@@ -319,7 +319,7 @@ function paint(m, F, c) {
   // The far side.
   leg(farLeg, c.far, far);
   armDraw(farArm, c.far, far);
-  const handDumbbells = gears('dumbbells').filter(d => d.on !== 'chest');
+  const handDumbbells = gears('dumbbells').filter(d => d.on !== 'chest' && d.on !== 'feet');
   const hasDumbbells = handDumbbells.length > 0, oneDumbbell = handDumbbells.some(d => d.one);
   if (hasDumbbells && !oneDumbbell) dumbbell(farArm, false);
 
@@ -375,6 +375,11 @@ function paint(m, F, c) {
     fill(capsule(pl, bar, 2.6, 2.6), c.gear);
     plate(pl, g.radius ?? 17);
   }
+  // A weight plate lying on the upper back, seen edge-on, as in weighted push-ups.
+  for (const g of gears('plate')) if (g.on === 'back') {
+    const r = g.radius ?? 12;
+    fill(capsule(F.torso(37 - r, -11), F.torso(37 + r, -11), 2.6, 2.6), c.gear);
+  }
   // A front squat's bar rests on the front of the shoulders; drawn behind the head so the face stays clear.
   for (const g of gears('barbell')) if (g.on === 'front') plate(add(F.torso(50, 11), v(5, 1)), g.radius ?? 15);
 
@@ -413,13 +418,31 @@ function paint(m, F, c) {
     fill(capsule(add(mid, mul(d, -g.length / 2)), add(mid, mul(d, g.length / 2)), h, h), c.prop);
   }
   if (gears('dumbbells').some(d => d.on === 'chest')) goblet();
-  // A weight plate held upright in both hands, seen edge-on.
+  // A weight plate seen edge-on: held upright in both hands, or flat against the chest.
   for (const g of gears('plate')) {
-    const at = nearArm.grip, r = g.radius ?? 12;
-    fill(capsule(v(at.x, at.y - r), v(at.x, at.y + r), 2.6, 2.6), c.gear);
+    const r = g.radius ?? 12;
+    if (g.on === 'chest') {
+      fill(capsule(F.torso(37 - r, 15.5), F.torso(37 + r, 15.5), 2.6, 2.6), c.gear);
+    } else if (g.on !== 'back') {
+      const at = nearArm.grip;
+      fill(capsule(v(at.x, at.y - r), v(at.x, at.y + r), 2.6, 2.6), c.gear);
+    }
   }
 
   leg(nearLeg, c.body, near);
+  // A kettlebell hanging from a dip belt round the hips, in front of the thighs.
+  for (const g of gears('kettlebell')) if (g.on === 'belt') {
+    const r = g.radius ?? 9.5, knot = F.torso(1, 10), top = add(knot, v(0, 14)), bell = add(top, v(0, r + 3));
+    fill(capsule(F.torso(2, -13.5), F.torso(2, 9.5), 1.8, 1.8), c.gear);
+    fill(capsule(knot, top, 0.8, 0.8), c.gear);
+    fill(capsule(top, bell, 2.6, 2.6), c.gear);
+    fill(circle(bell, r), c.gear); fill(circle(sub(bell, v(0, 1.6)), r * 0.55), c.gearFace);
+  }
+  // A dumbbell squeezed between the feet, seen end-on like one in the hand.
+  for (const g of gears('dumbbells')) if (g.on === 'feet') {
+    const nl = F.nearLeg, at = add(nl.ankle, rotate(v(6, 1), nl.foot * Math.PI / 180));
+    fill(hexagon(at, 8.6, 30), c.gear); fill(hexagon(at, 6.0, 30), c.gearFace); fill(circle(at, 2.4), c.body);
+  }
   armDraw(nearArm, c.body, near);
 
   for (const g of gears('barbell')) if (g.on === 'hands' || g.on == null) plate(nearArm.grip, g.radius ?? 17);
@@ -434,6 +457,7 @@ function paint(m, F, c) {
   }
   // A kettlebell carries on from the near hand, its bell beyond the grip.
   for (const g of gears('kettlebell')) {
+    if (g.on === 'belt') continue;
     const grip = nearArm.grip, d = unit(sub(grip, nearArm.arm.elbow)), r = g.radius ?? 9.5, bell = add(grip, mul(d, r + 3));
     fill(capsule(grip, bell, 2.6, 2.6), c.gear);
     fill(circle(bell, r), c.gear); fill(circle(sub(bell, mul(d, 1.6)), r * 0.55), c.gearFace);

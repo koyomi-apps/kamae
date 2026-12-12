@@ -334,6 +334,18 @@ const EXERCISES = {
     'cable-pallof-press': ['Pallof Press', 'obliques abs', ''],
     'cable-woodchoppers': ['Cable Woodchoppers', 'obliques', 'abs frontDelts'],
     'dumbbell-side-bends': ['Side Bends', 'obliques', 'abs'],
+
+    // Weighted versions of bodyweight exercises: the same muscles, worked harder.
+    'weighted-pull-ups': ['Weighted Pull-ups', 'lats', 'biceps upperBack forearms'],
+    'weighted-chin-ups': ['Weighted Chin-ups', 'lats biceps', 'upperBack forearms'],
+    'weighted-dips': ['Weighted Dips', 'triceps', 'chest frontDelts'],
+    'weighted-push-ups': ['Weighted Push-ups', 'chest', 'frontDelts triceps abs'],
+    'weighted-plank': ['Weighted Plank', 'abs', 'obliques frontDelts'],
+    'weighted-sit-ups': ['Weighted Sit-ups', 'abs', 'obliques'],
+    'weighted-crunches': ['Weighted Crunches', 'abs', 'obliques'],
+    'weighted-decline-sit-ups': ['Weighted Decline Sit-ups', 'abs', 'obliques'],
+    'weighted-hanging-leg-raises': ['Weighted Hanging Leg Raises', 'abs', 'obliques forearms'],
+    'weighted-back-extensions': ['Weighted Back Extensions', 'lowerBack glutes', 'hamstrings'],
 };
 
 const MUSCLES = [...new Set([...Object.keys(front), ...Object.keys(back)])];

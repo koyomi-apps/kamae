@@ -137,6 +137,33 @@ class WorkoutsTest : DatabaseFileTest() {
     }
 
     @Test
+    fun anExerciseCanBeTakenOutOfAnEmptyWorkout() = runBlocking {
+        val id = workouts.startEmpty(TODAY, NOW)
+        val bench = pushA.exercises[0].exercise.id
+        val fly = pushA.exercises[1].exercise.id
+        workouts.addSetLikeLast(id, bench, null, defaultWeightKg = 20.0)
+        workouts.addSetLikeLast(id, fly, null, defaultWeightKg = 20.0)
+        workouts.addSetLikeLast(id, bench, null, defaultWeightKg = 20.0)
+        assertTrue(workouts.exercises(id, null).none { it.isInDay })
+        workouts.removeExercise(id, bench)
+        assertEquals(listOf(fly), workouts.exercises(id, null).map { it.exercise.id })
+        assertEquals(1, sets(id).size)
+    }
+
+    @Test
+    fun aDaysExercisesAreMarkedAsItsOwn() = runBlocking {
+        val id = start(pushA)
+        val dayExercises = pushA.exercises.map { it.exercise.id }
+        val other = pullA.exercises.map { it.exercise.id }.first { it !in dayExercises }
+        workouts.addSetLikeLast(id, other, pushA.day.id, defaultWeightKg = 20.0)
+        val exercises = workouts.exercises(id, pushA.day.id)
+        assertEquals(dayExercises + other, exercises.map { it.exercise.id })
+        assertEquals(dayExercises.map { true } + false, exercises.map { it.isInDay })
+        workouts.removeExercise(id, other)
+        assertEquals(dayExercises, workouts.exercises(id, pushA.day.id).map { it.exercise.id })
+    }
+
+    @Test
     fun finishingAnEmptyWorkoutLeavesThePlanAlone() = runBlocking {
         val day = start(pushA)
         workouts.setDone(sets(day).first().id, true)

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -21,14 +22,21 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
@@ -199,4 +207,37 @@ fun NoExerciseFound(search: String, onMake: () -> Unit, modifier: Modifier = Mod
         action = stringResource(R.string.new_exercise),
         onAction = onMake,
     )
+}
+
+/** A row that's taken out by swiping it to the start, over red. It slides on [background]. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun Swipeable(
+    onSwiped: () -> Unit,
+    shape: Shape = RoundedCornerShape(0.dp),
+    background: Color = kitaeColors.card,
+    content: @Composable () -> Unit,
+) {
+    val colors = kitaeColors
+    val state = rememberSwipeToDismissBoxState()
+    val swiped by rememberUpdatedState(onSwiped)
+    LaunchedEffect(state.currentValue) {
+        if (state.currentValue == SwipeToDismissBoxValue.EndToStart) {
+            swiped()
+            state.snapTo(SwipeToDismissBoxValue.Settled)
+        }
+    }
+    SwipeToDismissBox(
+        state = state,
+        enableDismissFromStartToEnd = false,
+        backgroundContent = {
+            if (state.dismissDirection == SwipeToDismissBoxValue.EndToStart) {
+                Box(Modifier.fillMaxSize().background(colors.error, shape).padding(horizontal = 20.dp), contentAlignment = Alignment.CenterEnd) {
+                    KamaeIcon(R.drawable.ic_delete, stringResource(R.string.remove), tint = colors.paper, size = 20.dp)
+                }
+            }
+        },
+    ) {
+        Box(Modifier.background(background, shape)) { content() }
+    }
 }

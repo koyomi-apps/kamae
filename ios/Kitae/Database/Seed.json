@@ -1426,6 +1426,86 @@
    "isIsometric": false,
    "usesWeight": true,
    "instructions": "Stand tall with a dumbbell in one hand at your side and your other hand on your hip.\nBend sideways towards the dumbbell, sliding it down your leg.\nCome back up, using the other side of your waist to pull you upright.\nDon't lean forwards or backwards, and switch sides after your set."
+  },
+  {
+   "key": "weighted-pull-ups",
+   "name": "Weighted Pull-ups",
+   "target": "Lats",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Hang a weight plate, kettlebell or dumbbell from a dip belt round your hips.\nHang from a bar with an overhand grip a little wider than your shoulders.\nPull your shoulder blades down, then pull yourself up until your chin is over the bar.\nLower yourself slowly until your arms are straight, without letting the weight swing. Log only the weight you add."
+  },
+  {
+   "key": "weighted-chin-ups",
+   "name": "Weighted Chin-ups",
+   "target": "Lats",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Hang a weight plate, kettlebell or dumbbell from a dip belt round your hips.\nHang from a bar with an underhand grip, hands about shoulder-width apart.\nPull yourself up until your chin is over the bar, driving your elbows down.\nLower yourself slowly until your arms are straight, without letting the weight swing. Log only the weight you add."
+  },
+  {
+   "key": "weighted-dips",
+   "name": "Weighted Dips",
+   "target": "Triceps",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Hang a weight plate, kettlebell or dumbbell from a dip belt round your hips.\nSupport yourself on parallel bars with straight arms and your shoulders down.\nLower yourself by bending your elbows until your upper arms are about level with the floor.\nPush back up until your arms are straight, keeping the weight still. Log only the weight you add."
+  },
+  {
+   "key": "weighted-push-ups",
+   "name": "Weighted Push-ups",
+   "target": "Chest",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Have someone rest a weight plate on your upper back, or wear a weighted vest.\nPlace your hands slightly wider than your shoulders, body straight from head to heels.\nLower your chest towards the floor, elbows at about 45 degrees to your body.\nPush back up until your arms are straight, keeping your hips from sagging. Log only the weight you add."
+  },
+  {
+   "key": "weighted-plank",
+   "name": "Weighted Plank",
+   "target": "Core",
+   "isIsometric": true,
+   "usesWeight": true,
+   "instructions": "Rest on your forearms and toes with your elbows under your shoulders.\nHave someone rest a weight plate on your upper back, or wear a weighted vest.\nKeep your body in a straight line from head to heels, bracing your core so your hips don't sag.\nHold the position and keep breathing. Log only the weight you add."
+  },
+  {
+   "key": "weighted-sit-ups",
+   "name": "Weighted Sit-ups",
+   "target": "Core",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Lie on your back with knees bent and feet flat, holding a weight plate against your chest.\nCurl your upper body up towards your knees using your abs.\nLower back down slowly, keeping the plate against your chest.\nDon't jerk yourself up. Holding the plate higher up your chest makes it harder."
+  },
+  {
+   "key": "weighted-crunches",
+   "name": "Weighted Crunches",
+   "target": "Core",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Lie on your back with knees bent and feet flat, holding a weight plate against your chest.\nCurl your shoulders off the floor by tightening your abs.\nPause at the top, then lower slowly.\nKeep your lower back on the floor and the plate against your chest."
+  },
+  {
+   "key": "weighted-decline-sit-ups",
+   "name": "Weighted Decline Sit-ups",
+   "target": "Core",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Lie back on a decline bench with your knees bent over its top and your feet hooked under the rollers.\nHold a weight plate against your chest and curl your upper body up until it's upright.\nLower yourself back down slowly, one part of your back at a time.\nDon't jerk yourself up. Start light, as the slope makes them hard already."
+  },
+  {
+   "key": "weighted-hanging-leg-raises",
+   "name": "Weighted Hanging Leg Raises",
+   "target": "Core",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Hang from a pull-up bar with straight arms and a light dumbbell held between your feet, or ankle weights on.\nKeeping your legs straight or bent, raise them in front of you to at least hip height.\nLower them slowly without swinging.\nSqueeze your feet together so the dumbbell can't slip, and start light."
+  },
+  {
+   "key": "weighted-back-extensions",
+   "name": "Weighted Back Extensions",
+   "target": "Glutes",
+   "isIsometric": false,
+   "usesWeight": true,
+   "instructions": "Set the pad of a back extension bench just below your hips and hook your ankles under the roller.\nHold a weight plate against your chest, body straight from head to heels.\nLower your upper body by bending at the hips until you feel a stretch in your hamstrings.\nRaise yourself until your body is straight again, squeezing your glutes, without arching past it."
   }
  ],
  "plans": [

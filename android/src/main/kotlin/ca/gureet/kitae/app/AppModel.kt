@@ -405,6 +405,13 @@ class AppModel(
         reloadWorkout()
     }
 
+    /** Takes an exercise added during the workout out of it, with its sets, as its ⋮ does. */
+    override fun removeExercise(exerciseId: Long) = launch {
+        val workout = state.workout ?: return@launch
+        database.workouts().removeExercise(workout.id, exerciseId)
+        reloadWorkout()
+    }
+
     // The rest
 
     override fun pauseRest() = changeRest { it.paused(clock()) }

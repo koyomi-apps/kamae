@@ -128,6 +128,7 @@ object Samples {
         values.mapIndexed { index, (reps, kg, done) ->
             WorkoutSet(reps, kg, "Standard", index, workoutId = 7, exerciseId = exercise.id, rir = 0, isDone = done, plannedSetId = setId, id = setId++)
         },
+        isInDay = true,
     )
 
     val workout = WorkoutState(
@@ -316,6 +317,7 @@ class RecordedActions : AppActions {
     override fun updateSet(setId: Long, draft: SetDraft) { calls += "updateSet $setId $draft" }
     override fun addSet(exerciseId: Long) { calls += "addSet $exerciseId" }
     override fun deleteSet(setId: Long) { calls += "deleteSet $setId" }
+    override fun removeExercise(exerciseId: Long) { calls += "removeExercise $exerciseId" }
     override fun pauseRest() { calls += "pauseRest" }
     override fun resumeRest() { calls += "resumeRest" }
     override fun addRest(seconds: Int) { calls += "addRest $seconds" }

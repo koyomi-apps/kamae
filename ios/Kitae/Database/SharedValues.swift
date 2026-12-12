@@ -147,7 +147,8 @@ nonisolated extension ActiveSession {
 
 nonisolated extension WorkoutExercise {
     init(_ exercise: KitaeCore.WorkoutExercise) {
-        self.init(id: exercise.exercise.id, exercise: Exercise(exercise.exercise), sets: exercise.sets.map { WorkoutSet($0) })
+        self.init(id: exercise.exercise.id, exercise: Exercise(exercise.exercise), sets: exercise.sets.map { WorkoutSet($0) },
+                  isInDay: exercise.isInDay)
     }
 }
 

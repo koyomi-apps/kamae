@@ -39,6 +39,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -80,8 +81,10 @@ import ca.gureet.kitae.muscles.MuscleLine
 import ca.gureet.kitae.muscles.MuscleWork
 import ca.gureet.kitae.ui.components.Hairline
 import ca.gureet.kitae.ui.components.Caption
+import ca.gureet.kitae.ui.components.ConfirmDialog
 import ca.gureet.kitae.ui.components.KamaeIcon
 import ca.gureet.kitae.ui.components.MauveButton
+import ca.gureet.kitae.ui.components.Swipeable
 import ca.gureet.kitae.ui.theme.KitaeType
 import ca.gureet.kitae.ui.theme.kitaeColors
 import java.text.DecimalFormatSymbols
@@ -97,6 +100,9 @@ interface WorkoutActions {
     fun updateSet(setId: Long, draft: SetDraft)
     fun addSet(exerciseId: Long)
     fun deleteSet(setId: Long)
+
+    /** Takes an exercise added during the workout out of it, with its sets. */
+    fun removeExercise(exerciseId: Long)
     fun pauseRest()
     fun resumeRest()
     fun addRest(seconds: Int)
@@ -352,6 +358,16 @@ private fun ExerciseSection(
     onNote: () -> Unit = {},
 ) {
     val colors = kitaeColors
+    var removing by remember { mutableStateOf(false) }
+    if (removing) {
+        ConfirmDialog(
+            title = stringResource(R.string.remove_exercise_question, exercise.exercise.name),
+            text = pluralStringResource(R.plurals.remove_exercise_text, exercise.sets.size, exercise.sets.size),
+            confirm = stringResource(R.string.remove_from_workout),
+            onConfirm = { actions.removeExercise(exercise.exercise.id) },
+            onDismiss = { removing = false },
+        )
+    }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.Top) {
             // The name, its muscles under it, then its note, which opens to change it.
@@ -375,6 +391,25 @@ private fun ExerciseSection(
                 if (work != null) MuscleLine(work, Modifier.padding(start = 4.dp, end = 8.dp))
                 if (note != null) NoteRow(note, onClick = onNote, compact = true)
             }
+            // Exercises added during the workout can be taken out again; the day's are changed in the plan.
+            if (!exercise.isInDay) {
+                Box {
+                    var menuOpen by remember { mutableStateOf(false) }
+                    IconButton(onClick = { menuOpen = true }, modifier = Modifier.size(48.dp)) {
+                        KamaeIcon(R.drawable.ic_more, stringResource(R.string.more_for, exercise.exercise.name), tint = colors.inkSoft)
+                    }
+                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.remove_from_workout), color = colors.error) },
+                            leadingIcon = { KamaeIcon(R.drawable.ic_delete, null, tint = colors.error) },
+                            onClick = {
+                                menuOpen = false
+                                removing = true
+                            },
+                        )
+                    }
+                }
+            }
             val addLabel = stringResource(R.string.add_set_to, exercise.exercise.name)
             IconButton(onClick = { actions.addSet(exercise.exercise.id) }, modifier = Modifier.size(48.dp)) {
                 Box(Modifier.size(36.dp).background(colors.oliveSoft, CircleShape), contentAlignment = Alignment.Center) {
@@ -384,17 +419,22 @@ private fun ExerciseSection(
         }
         val labels = setLabels(exercise.sets.map { SetType.fromStored(it.type) })
         exercise.sets.forEachIndexed { index, set ->
-            SetRow(
-                set,
-                labels[index],
-                exercise.exercise,
-                formatter,
-                focused,
-                onFocus,
-                onOptions = { onOptions(set.id) },
-                onChange = { actions.updateSet(set.id, it) },
-                onToggleDone = { actions.toggleDone(set.id) },
-            )
+            // Swiping a set away deletes it, as in the plan editor.
+            key(set.id) {
+                Swipeable(onSwiped = { actions.deleteSet(set.id) }, shape = RoundedCornerShape(18.dp), background = colors.paper) {
+                    SetRow(
+                        set,
+                        labels[index],
+                        exercise.exercise,
+                        formatter,
+                        focused,
+                        onFocus,
+                        onOptions = { onOptions(set.id) },
+                        onChange = { actions.updateSet(set.id, it) },
+                        onToggleDone = { actions.toggleDone(set.id) },
+                    )
+                }
+            }
         }
     }
 }

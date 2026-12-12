@@ -239,6 +239,11 @@ class IPhoneDatabase(private val path: String, seed: String) {
     @Throws(Exception::class)
     fun deleteSet(setId: Long) = blocking { database.workouts().deleteSet(setId) }
 
+    /** Takes an exercise that isn't one of the day's out of the workout, with its sets. */
+    @Throws(Exception::class)
+    fun removeWorkoutExercise(workoutId: Long, exerciseId: Long) =
+        blocking { database.workouts().removeExercise(workoutId, exerciseId) }
+
     /** Finishes the workout: [mode] is a [FinishMode]'s name, for what happens to skipped sets. */
     @Throws(Exception::class)
     fun finishWorkout(workoutId: Long, mode: String, addNewSets: Boolean, now: Long) =

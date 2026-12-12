@@ -122,6 +122,11 @@ nonisolated enum Sessions {
         try db.core.deleteSet(setId: setID)
     }
 
+    /// Takes an exercise that isn't one of the day's out of the workout, with its sets.
+    static func removeExercise(_ db: Database, sessionID: Int64, exerciseID: Int64) throws {
+        try db.core.removeWorkoutExercise(workoutId: sessionID, exerciseId: exerciseID)
+    }
+
     // MARK: Finishing
 
     /// Finishes a workout: what was done goes back into the day's plan, and the sets that
