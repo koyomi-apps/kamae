@@ -2,6 +2,9 @@
 
 package ca.gureet.kitae
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -176,6 +179,88 @@ class ScreensTest {
         }
         compose.waitForIdle()
         assertEquals(listOf("deleteSet 200"), actions.calls)
+    }
+
+    /** Where a set's row is: its done button, at the end of it. */
+    private fun rowOfSet(label: String) =
+        compose.onAllNodesWithContentDescription("Mark set $label", substring = true)[0].fetchSemanticsNode().boundsInRoot.center
+
+    @Test
+    fun swipingASetFromItsFieldsDeletesIt() {
+        show(Samples.emptyWorkoutDone)
+        val row = rowOfSet("01")
+        compose.onRoot().performTouchInput {
+            swipe(Offset(width * 0.7f, row.y), Offset(24f, row.y), durationMillis = 300)
+        }
+        compose.waitForIdle()
+        assertEquals(listOf("deleteSet 200"), actions.calls)
+    }
+
+    @Test
+    fun swipingASetOfADaysWorkoutDeletesIt() {
+        show(Samples.inProgress)
+        val row = rowOfSet("01")
+        compose.onRoot().performTouchInput {
+            swipe(Offset(width * 0.7f, row.y), Offset(24f, row.y), durationMillis = 300)
+        }
+        compose.waitForIdle()
+        assertEquals(1, actions.calls.size)
+        assertTrue(actions.calls.single().startsWith("deleteSet "))
+    }
+
+    /** A set goes only once it's let go: sliding it back keeps it. */
+    @Test
+    fun slidingASetBackKeepsIt() {
+        show(Samples.emptyWorkoutDone)
+        val row = rowOfSet("01")
+        compose.onRoot().performTouchInput {
+            down(row)
+            repeat(20) { moveBy(Offset(-width * 0.035f, 0f), delayMillis = 16) }
+        }
+        compose.waitForIdle()
+        assertEquals(emptyList<String>(), actions.calls)
+        compose.onRoot().performTouchInput {
+            repeat(20) { moveBy(Offset(width * 0.035f, 0f), delayMillis = 32) }
+            advanceEventTime(200)
+            up()
+        }
+        compose.waitForIdle()
+        assertEquals(emptyList<String>(), actions.calls)
+    }
+
+    @Test
+    fun swipingASetAfterScrollingFromIt() {
+        show(Samples.inProgress)
+        val row = rowOfSet("01")
+        compose.onRoot().performTouchInput {
+            swipe(row, row - Offset(0f, 300f), durationMillis = 400)
+        }
+        compose.waitForIdle()
+        val moved = rowOfSet("01")
+        compose.onRoot().performTouchInput {
+            swipe(moved, Offset(24f, moved.y), durationMillis = 300)
+        }
+        compose.waitForIdle()
+        assertEquals(1, actions.calls.size)
+        assertTrue(actions.calls.single().startsWith("deleteSet "))
+    }
+
+    /** Deleting the set being typed in ends the typing, so Finish comes back. */
+    @Test
+    fun deletingASetWhileTypingInItBringsFinishBack() {
+        var state by mutableStateOf(Samples.emptyWorkoutDone)
+        compose.setContent {
+            KamaeTheme(AppTheme.Light) {
+                KamaeRoot(state, AppSettings(), actions, SamplePages, frozenNow = Samples.NOW, navigator = Navigator(), figureAt = FIGURE_AT)
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("reps").performClick()
+        compose.waitForIdle()
+        compose.onAllNodesWithText("Finish").assertCountEquals(0)
+        state = Samples.emptyWorkout
+        compose.waitForIdle()
+        compose.onNodeWithText("Finish").assertExists()
     }
 
     @Test
