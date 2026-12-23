@@ -246,6 +246,31 @@ const sagTurn = -87, sagHipY = -17, sagLean = plankLean(sagTurn, sagHipY, PLANK_
 const sagHip = plankHip({ turn: sagTurn, lean: sagLean }, PLANK_SHOULDER);
 const plankHipStraight = plankHip({ turn: -71, lean: 0 }, PLANK_SHOULDER);
 
+// The second batch for issue #46.
+// Floor press: lying on the floor, knees bent, the upper arms coming to rest on it.
+const floorPress = { ...floorLie, lean: -90, head: -88 };
+const floorShoulder = shoulder(floorPress);
+// Belt squats: upright, the weight hanging from the hips, the hands on the machine's rails.
+const beltRails = { hand: [26, -100], elbow: -1 };
+// Sissy squats: on the balls of the feet, knees forward, the body straight from knees to head.
+const SISSY_ANKLE = [0, -12];
+const sissy = (thigh, shin, lean) => {
+  const t = M.dir(thigh), k = M.dir(shin);
+  return { hip: [r1(SISSY_ANKLE[0] - k.x * M.BODY.shin - t.x * M.BODY.thigh), r1(SISSY_ANKLE[1] - k.y * M.BODY.shin - t.y * M.BODY.thigh)],
+    lean, head: lean / 2, thigh, shin, foot: 34 };
+};
+// Glute-ham raises: the knees just behind a raised pad, the feet against a plate behind.
+const GHR_KNEE = [-6, -64];
+// Donkey calf raises: bent over at the hips with the forearms on a pad ahead.
+const donkeyLow = ballAnkle([12, -10], -20), donkeyHigh = ballAnkle([12, -10], 28);
+// Dragon flags: the body one straight piece from the shoulders, which stay on the bench.
+const DRAGON_SHOULDER = [-44, -61];
+const dragon = lean => ({ hip: hipBelow(DRAGON_SHOULDER, lean), lean, head: -92, thigh: 180 + lean, shin: 180 + lean, foot: lean + 90,
+  arm: { hand: [-74, -50], elbow: 1 } });
+// Copenhagen planks: on one forearm, as in a side plank, with the top leg on a bench.
+const copenhagen = (turn, lean) => ({ hip: plankHip({ turn, lean }, PLANK_SHOULDER), turn, lean, thigh: -1, shin: 0,
+  arm: { hand: [2, 15], on: 'torso', elbow: -1 }, otherArm: { upper: 0, bend: -90, foreLength: 0.3 } });
+
 const motions = [
   // Biceps
   {
@@ -423,7 +448,7 @@ const motions = [
     to: { ...stand, lean: -1, arm: { upper: 12, bend: 128 } },
   },
   {
-    key: 'behind-the-back-cable-curls', name: 'Behind-the-Back Bicep Curls', timing: [0.1, 0.42, 0.52, 0.95], shift: 16,
+    key: 'behind-the-back-cable-curls', name: 'Bayesian Curls', timing: [0.1, 0.42, 0.52, 0.95], shift: 16,
     gear: [{ kind: 'post', from: [-62, -2], to: [-62, -196], width: 7 }, { kind: 'cable', from: [-62, -20], handle: 'single' }],
     from: { ...stand, arm: { upper: -16, bend: 4 }, farArm: { upper: 2, bend: 6 } },
     to: { ...stand, arm: { upper: -16, bend: 118 }, farArm: { upper: 2, bend: 6 } },
@@ -1409,6 +1434,154 @@ const motions = [
     gear: [...extensionBench, { kind: 'plate', on: 'chest' }],
     from: { ...backExtension, lean: 45, head: 45, arm: { hand: [37, 19], on: 'torso', elbow: 1 } },
     to: { ...backExtension, lean: 135, head: 145, arm: { hand: [37, 19], on: 'torso', elbow: 1 } },
+  },
+  // The second batch for issue #46: common gym exercises the library lacked.
+  {
+    key: 'barbell-floor-press', name: 'Floor Press', timing: [0.1, 0.5, 0.58, 0.95], shift: 14, shadow: [-6, 0], shadowWidth: 86,
+    gear: [{ kind: 'barbell' }],
+    from: { ...floorPress, arm: { hand: add(floorShoulder, [3, -61]), elbow: 1 } },
+    to: { ...floorPress, arm: { hand: add(floorShoulder, [6, -36]), elbow: 1 } },
+  },
+  {
+    key: 'plate-svend-press', name: 'Svend Press', gear: [{ kind: 'plate', radius: 10 }],
+    timing: [0.1, 0.45, 0.55, 0.95], shift: -16,
+    from: { ...stand, arm: { upper: 30, bend: 125 } },
+    to: { ...stand, arm: { upper: 88, bend: 4 } },
+  },
+  {
+    key: 'dumbbell-y-raises', name: 'Y-Raises', timing: [0.1, 0.45, 0.55, 0.95], shift: 14,
+    gear: [frontPad(prone, -4, 62), postDown(on(prone, 20, 22)), { kind: 'dumbbells', profile: true }],
+    from: { ...prone, arm: { upper: 14, bend: 8 } },
+    to: { ...prone, arm: { upper: 130, bend: 8 } },
+  },
+  {
+    key: 'dumbbell-lu-raises', name: 'Lu Raises', view: 'front', gear: [{ kind: 'dumbbells' }],
+    timing: [0.1, 0.48, 0.56, 0.95],
+    from: { ...fstand, arm: { upper: 7, bend: 6 } },
+    to: { ...fstand, arm: { upper: 165, bend: 8 } },
+  },
+  {
+    key: 'dumbbell-cross-body-hammer-curls', name: 'Cross-Body Hammer Curls', gear: [{ kind: 'dumbbells', profile: true }],
+    timing: [0.1, 0.42, 0.52, 0.95], shift: -6,
+    from: { ...stand, arm: { upper: 3, bend: 6 }, farArm: { upper: 2, bend: 6 } },
+    to: { ...stand, arm: { upper: 20, bend: 128, scale: 0.85 }, farArm: { upper: 2, bend: 6 } },
+  },
+  {
+    key: 'barbell-drag-curls', name: 'Drag Curls', gear: [{ kind: 'barbell', radius: 15 }],
+    timing: [0.1, 0.42, 0.52, 0.95], shift: -2,
+    from: { ...stand, arm: { hand: [-6, 14], on: 'torso', elbow: -1 } },
+    to: { ...stand, arm: { hand: [26, 16], on: 'torso', elbow: -1 } },
+  },
+  {
+    key: 'barbell-jm-press', name: 'JM Press', timing: [0.1, 0.5, 0.58, 0.95], shift: 14,
+    gear: [flatBench, { kind: 'barbell' }],
+    from: { ...lie, arm: { hand: add(lieShoulder, [3, -61]), elbow: 1 } },
+    to: { ...lie, arm: { hand: add(lieShoulder, [-2, -30]), elbow: 1 } },
+  },
+  {
+    key: 'single-arm-cable-pushdowns', name: 'Single-Arm Cable Pushdowns', gear: [{ kind: 'cable', from: [42, -196], handle: 'single', stack: true }],
+    timing: [0.1, 0.45, 0.55, 0.95], shift: -16,
+    from: { ...stand, hip: [-2, -99.4], lean: 6, head: 4, arm: { upper: 4, bend: 100 }, farArm: { upper: 2, bend: 6 } },
+    to: { ...stand, hip: [-2, -99.4], lean: 6, head: 4, arm: { upper: 2, bend: 6 }, farArm: { upper: 2, bend: 6 } },
+  },
+  {
+    key: 'machine-pullovers', name: 'Machine Pullovers', timing: [0.1, 0.45, 0.55, 0.95], shift: 0,
+    gear: [{ kind: 'pad', from: [-24, -50], to: [12, -50], legs: [-6] }, backPad(seated, 66, 4), { kind: 'handle' }],
+    from: { ...seated, arm: { upper: 172, bend: 95 } },
+    to: { ...seated, arm: { upper: 40, bend: 95 } },
+  },
+  {
+    key: 'machine-lat-pulldowns', name: 'Machine Lat Pull-down', timing: [0.1, 0.45, 0.55, 0.95], zoom: 0.94, shift: 4,
+    gear: [...pulldownSeat, { kind: 'post', from: [-60, -2], to: [-60, -200], width: 7 }, { kind: 'post', from: [-60, -196], to: [4, -172], width: 4 },
+      { kind: 'handle' }],
+    from: { ...pulldown, arm: { hand: [4, -165], scale: 0.9, elbow: 1 } },
+    to: { ...pulldown, arm: { hand: add(on(pulldown, 44, 17), [0, 6.5]), scale: 0.85, elbow: 1 } },
+  },
+  {
+    key: 'landmine-meadows-rows', name: 'Meadows Rows', gear: [{ kind: 'tbar', anchor: [96, -4], radius: 13 }],
+    timing: [0.08, 0.45, 0.55, 0.95], shift: -6,
+    from: { hip: [-30, -88], lean: 72, head: 40, arm: { hand: [15.5, -41], elbow: -1 }, farArm: { hand: [26, -58], elbow: -1 } },
+    to: { hip: [-30, -88], lean: 72, head: 40, arm: { hand: [-1, -86], elbow: -1 }, farArm: { hand: [26, -58], elbow: -1 } },
+  },
+  {
+    key: 'machine-high-rows', name: 'Machine High Rows', timing: [0.1, 0.45, 0.55, 0.95], shift: -10,
+    gear: [{ kind: 'pad', from: [-24, -50], to: [12, -50], legs: [-6] }, frontPad(facingPad, 18, 52), { kind: 'handle' }],
+    from: { ...facingPad, arm: { hand: [36, -160], elbow: -1 } },
+    to: { ...facingPad, arm: { hand: [6, -112], elbow: -1 } },
+  },
+  {
+    key: 'smith-machine-shrugs', name: 'Smith Machine Shrugs', gear: [smithRail(9), { kind: 'barbell' }],
+    timing: [0.1, 0.4, 0.55, 0.92], shift: 4,
+    from: { hip: [-1, -98.8], lean: 2, head: 0, arm: { hand: [9, -91.5], elbow: -1 } },
+    to: { hip: [-1, -98.8], lean: 2, head: 0, shrug: 10, arm: { hand: [9.3, -101.5], elbow: -1 } },
+  },
+  {
+    key: 'cable-shrugs', name: 'Cable Shrugs', gear: [{ kind: 'cable', from: [62, -18], handle: 'bar', stack: true }],
+    timing: [0.1, 0.4, 0.55, 0.92], shift: -8,
+    from: { hip: [-1, -98.8], lean: 0, head: 0, arm: { hand: [11, -91.5], elbow: -1 } },
+    to: { hip: [-1, -98.8], lean: 0, head: 0, shrug: 10, arm: { hand: [11.3, -101.5], elbow: -1 } },
+  },
+  {
+    key: 'pendulum-squats', name: 'Pendulum Squats', timing: [0.08, 0.52, 0.58, 0.94], shift: 14,
+    gear: [{ kind: 'post', from: [-96, -2], to: [-96, -200], width: 7 }, { kind: 'post', from: [-96, -196], to: [-40, -150], width: 5 },
+      { kind: 'pad', on: 'back', top: 72, bottom: -4 }, { kind: 'pad', ...sole(hackTop), thick: 6, legs: [8] }],
+    from: { ...hackTop, arm: { hand: [47, 7], on: 'torso', scale: 0.8, elbow: -1 } },
+    to: { ...hackTop, hip: [-6, -54], lean: -24, head: -12, arm: { hand: [47, 7], on: 'torso', scale: 0.8, elbow: -1 } },
+  },
+  {
+    key: 'belt-squats', name: 'Belt Squats', timing: [0.08, 0.52, 0.58, 0.94], shift: 10,
+    gear: [{ kind: 'kettlebell', on: 'belt', radius: 11 }],
+    from: { ...stand, arm: beltRails },
+    to: { hip: [-24, -60], lean: 20, head: 8, arm: beltRails },
+  },
+  {
+    key: 'sissy-squats', name: 'Sissy Squats', timing: [0.08, 0.52, 0.58, 0.94], shift: -4,
+    gear: [{ kind: 'post', from: [20, -2], to: [20, -130], width: 5 }],
+    from: { ...sissy(176, 186, -2), arm: { hand: [20, -100], elbow: -1 } },
+    to: { ...sissy(128, 222, -52), arm: { hand: [20, -96], elbow: -1 } },
+  },
+  {
+    key: 'glute-ham-raises', name: 'Glute-Ham Raises', timing: [0.1, 0.55, 0.62, 0.95], shift: -30,
+    gear: [{ kind: 'pad', from: [0, -60], to: [30, -60], thick: 12, legs: [18] }, { kind: 'roller', on: 'calf' }, postDown([-52, -62], 5)],
+    from: { hip: kneelHip(GHR_KNEE, 180), kneeAt: GHR_KNEE, thigh: 180, shin: 270, foot: 166, lean: 0, head: 0, arm: { hand: [40, 13], on: 'torso', elbow: 1 } },
+    to: { hip: kneelHip(GHR_KNEE, 266), kneeAt: GHR_KNEE, thigh: 266, shin: 270, foot: 166, lean: 86, head: 66, arm: { hand: [40, 13], on: 'torso', elbow: 1 } },
+  },
+  {
+    key: 'smith-machine-hip-thrusts', name: 'Smith Machine Hip Thrusts', timing: [0.1, 0.45, 0.55, 0.95], shift: 18,
+    gear: [smithRail(-4), { kind: 'pad', from: [-118, -47], to: [-44, -47], legs: [-104, -60] }, { kind: 'barbell', on: 'hips' }],
+    from: { hip: pivotHip(-55, THRUST, 40, -12.5), lean: -55, head: -30, ankle: [36, -7.4], arm: { hand: [0, 13], on: 'torso', scale: 0.9, elbow: 1 } },
+    to: { hip: pivotHip(-90, THRUST, 40, -12.5), lean: -90, head: -60, ankle: [36, -7.4], arm: { hand: [0, 13], on: 'torso', scale: 0.9, elbow: 1 } },
+  },
+  {
+    key: 'dumbbell-curtsy-lunges', name: 'Curtsy Lunges', gear: [{ kind: 'dumbbells', profile: true }],
+    timing: [0.08, 0.5, 0.58, 0.94], shift: 16,
+    from: { ...stand, ankle: [0, -7.4], foot: 0, farAnkle: [0, -7.4], farFoot: 0, arm: sidesArm },
+    to: { ...lungeBottom, hip: [-22, -58], ankle: [0, -7.4], farAnkle: [-44, -16.4], farFoot: 35, arm: sidesArm },
+  },
+  {
+    key: 'donkey-calf-raises', name: 'Donkey Calf Raises', timing: [0.1, 0.45, 0.55, 0.92], shift: -20,
+    gear: [{ kind: 'pad', from: [5, -10], to: [46, -10], thick: 10 }, { kind: 'pad', from: [52, -92], to: [96, -92], legs: [74] }],
+    from: { hip: add(donkeyLow, [-1.5, -92.6]), lean: 84, head: 60, ankle: donkeyLow, foot: -20, arm: { hand: [74, -98], elbow: -1 } },
+    to: { hip: add(donkeyHigh, [-1.5, -92.6]), lean: 84, head: 60, ankle: donkeyHigh, foot: 28, arm: { hand: [74, -98], elbow: -1 } },
+  },
+  {
+    key: 'dragon-flags', name: 'Dragon Flags', timing: [0.1, 0.5, 0.58, 0.95], zoom: 0.86, shift: 20,
+    gear: [flatBench],
+    from: dragon(-100),
+    to: dragon(-150),
+  },
+  {
+    key: 'l-sit', name: 'L-Sit', timing: [0.06, 0.28, 0.9, 0.98], seconds: 4, zoom: 0.86, shift: 0,
+    gear: [{ kind: 'post', from: [2, -2], to: [2, -112], width: 5 }, { kind: 'bar', at: [2, -112] }],
+    from: { hip: [-8.7, -128.5], lean: 4, head: 4, ...dipLegs, arm: { hand: [1, -118.5], elbow: -1 } },
+    to: { hip: [-8.7, -128.5], lean: -4, head: 0, thigh: 90, shin: 90, foot: 0, arm: { hand: [1, -118.5], elbow: -1 } },
+  },
+  {
+    key: 'copenhagen-plank', name: 'Copenhagen Plank', view: 'front', timing: [0.08, 0.32, 0.88, 0.97], seconds: 4,
+    shift: -6, shadow: [14, 0], shadowWidth: 92,
+    gear: [{ kind: 'pad', from: [66, -46], to: [110, -46], legs: [98] }],
+    from: copenhagen(-80, 10),
+    to: copenhagen(-80, 0),
   },
 ];
 
