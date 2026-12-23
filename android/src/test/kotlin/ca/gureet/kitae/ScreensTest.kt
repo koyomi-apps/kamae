@@ -182,8 +182,8 @@ class ScreensTest {
     }
 
     /** Where a set's row is: its done button, at the end of it. */
-    private fun rowOfSet(label: String) =
-        compose.onAllNodesWithContentDescription("Mark set $label", substring = true)[0].fetchSemanticsNode().boundsInRoot.center
+    private fun rowOfSet(label: String, exercise: Int = 0) =
+        compose.onAllNodesWithContentDescription("Mark set $label", substring = true)[exercise].fetchSemanticsNode().boundsInRoot.center
 
     @Test
     fun swipingASetFromItsFieldsDeletesIt() {
@@ -231,15 +231,14 @@ class ScreensTest {
     @Test
     fun swipingASetAfterScrollingFromIt() {
         show(Samples.inProgress)
-        val row = rowOfSet("01")
-        compose.onRoot().performTouchInput {
-            swipe(row, row - Offset(0f, 300f), durationMillis = 400)
-        }
+        // A set of the second exercise, which stays on screen.
+        fun row() = rowOfSet("01", exercise = 1)
+        val before = row()
+        compose.onRoot().performTouchInput { swipe(before, before - Offset(0f, 200f), durationMillis = 400) }
         compose.waitForIdle()
-        val moved = rowOfSet("01")
-        compose.onRoot().performTouchInput {
-            swipe(moved, Offset(24f, moved.y), durationMillis = 300)
-        }
+        val after = row()
+        assertTrue("A drag up from a set didn't scroll", after.y < before.y - 50f)
+        compose.onRoot().performTouchInput { swipe(after, Offset(24f, after.y), durationMillis = 300) }
         compose.waitForIdle()
         assertEquals(1, actions.calls.size)
         assertTrue(actions.calls.single().startsWith("deleteSet "))

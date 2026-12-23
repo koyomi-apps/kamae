@@ -67,6 +67,7 @@ final class SwipeSetTests: XCTestCase {
     func testDeletingASetWhileTypingInIt() {
         for screen in Self.screens {
             let before = open(screen)
+            XCTAssertTrue(app.buttons["Finish"].exists, screen)
             let y = row(1).frame.midY
             point(CGPoint(x: 0.3, y: y)).tap()
             XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5), screen)
