@@ -67,8 +67,8 @@ private struct SwipeToDelete: ViewModifier {
 /// A drag that starts to the left. Any other is left to the scroll view, and once this one starts,
 /// the scroll view stays still and the row's buttons don't take the touch as a tap.
 ///
-/// SwiftUI's DragGesture can't do that beside a scroll view: scrolling cancels it without calling
-/// `onEnded`, and a button that slides along under the finger is pressed when it's let go.
+/// With SwiftUI's DragGesture alongside the scroll view's, a button that slides along under the
+/// finger is pressed when it's let go, so a short swipe from the checkmark ticked the set off.
 private struct LeftwardPan: UIGestureRecognizerRepresentable {
     /// How far the finger has moved sideways, below 0 to the left.
     let onChange: (CGFloat) -> Void
