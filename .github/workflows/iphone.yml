@@ -176,3 +176,62 @@ jobs:
             echo "--- $name ---"
             sed -n "/swift_name(\"$name\")/,/^@end/p" "$header" | grep -o 'swift_name("[^"]*")' | head -30
           done
+
+  # TEMPORARY, to compare: the same scrolling tests with the swipe as it was in 1.0 (6). Removed before merging.
+  before:
+    name: The swipe before the fix (temporary)
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Put the old swipe back
+        run: |
+          git fetch --depth 1 origin main
+          git checkout FETCH_HEAD -- ios/Kitae/Workout/SwipeToDelete.swift
+
+      - name: Pick a simulator
+        id: simulator
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          choices = []
+          for runtime, devices in json.load(sys.stdin)["devices"].items():
+              if ".SimRuntime.iOS-" not in runtime:
+                  continue
+              # Like com.apple.CoreSimulator.SimRuntime.iOS-27-1, sometimes with more after it.
+              version = []
+              for part in runtime.split(".SimRuntime.iOS-")[1].split("-"):
+                  if not part.isdigit():
+                      break
+                  version.append(int(part))
+              for device in devices:
+                  name = device["name"]
+                  if name.startswith("iPhone"):
+                      choices.append((version, "Pro" in name and "Max" not in name, name, device["udid"]))
+          version, _, name, udid = max(choices)
+          print(f"{name}, iOS {version}, {udid}", file=sys.stderr)
+          print(f"udid={udid}")
+          ' >> "$GITHUB_OUTPUT"
+
+      # Real touches on the workout's sets, which the unit tests can't make.
+      - name: Test swiping sets
+        working-directory: ios
+        env:
+          UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          log="$RUNNER_TEMP/uitests.log"
+          status=0
+          xcodebuild test -project Kitae.xcodeproj -scheme Kitae -destination "id=$UDID" \
+            -derivedDataPath "$RUNNER_TEMP/derived" -only-testing:KitaeUITests/SwipeSetTests/testSwipingASetAfterScrollingFromIt -only-testing:KitaeUITests/SwipeSetTests/testSwipingASetAfterScrollingThereAndBack -parallel-testing-enabled NO \
+            -collect-test-diagnostics never > "$log" 2>&1 || status=$?
+          grep -E ' error: |^error: |^Test Case .*(passed|failed)|\*\* [A-Z ]+ \*\*' "$log" | head -100 || true
+          if [ "$status" != 0 ]; then tail -30 "$log"; fi
+          exit "$status"

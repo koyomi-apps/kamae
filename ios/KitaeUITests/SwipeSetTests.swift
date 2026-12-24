@@ -51,15 +51,32 @@ final class SwipeSetTests: XCTestCase {
     func testSwipingASetAfterScrollingFromIt() {
         for screen in Self.screens {
             let before = open(screen)
-            let start = row(1).frame.midY
-            drag(from: CGPoint(x: 0.5, y: start), to: CGPoint(x: 0.5, y: start - 120))
+            // Far enough down to stay clear of the title when it's scrolled up.
+            let start = row(4).frame.midY
+            drag(from: CGPoint(x: 0.5, y: start), to: CGPoint(x: 0.5, y: start - 100))
             sleep(1)
-            let scrolled = row(1).frame.midY
+            let scrolled = row(4).frame.midY
             XCTAssertLessThan(scrolled, start - 40, "\(screen): a drag up from a set didn't scroll")
-            drag(from: CGPoint(x: 0.5, y: scrolled), to: CGPoint(x: 0.5, y: scrolled + 120))
+            swipeRow(4, from: 0.6, to: 0.1)
+            XCTAssertEqual(counts(until: { $0.all == before.all - 1 }).all, before.all - 1,
+                           "\(screen): the set was at \(start), then \(scrolled) of \(app.frame.height)")
+        }
+    }
+
+    @MainActor
+    func testSwipingASetAfterScrollingThereAndBack() {
+        for screen in Self.screens {
+            let before = open(screen)
+            let start = row(4).frame.midY
+            drag(from: CGPoint(x: 0.5, y: start), to: CGPoint(x: 0.5, y: start - 100))
             sleep(1)
-            swipeRow(1, from: 0.6, to: 0.1)
-            XCTAssertEqual(counts(until: { $0.all == before.all - 1 }).all, before.all - 1, screen)
+            let scrolled = row(4).frame.midY
+            drag(from: CGPoint(x: 0.5, y: scrolled), to: CGPoint(x: 0.5, y: scrolled + 100))
+            sleep(1)
+            let back = row(4).frame.midY
+            swipeRow(4, from: 0.6, to: 0.1)
+            XCTAssertEqual(counts(until: { $0.all == before.all - 1 }).all, before.all - 1,
+                           "\(screen): the set was at \(start), \(scrolled), then \(back) of \(app.frame.height)")
         }
     }
 
