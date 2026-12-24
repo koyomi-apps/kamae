@@ -7,6 +7,7 @@ import os
 
 /// Opens a screen straight away in debug builds, for screenshots: launch with
 /// `-KitaeScreen today`, `workout`, `typing`, `finish`, `options`, `minimized` or `switch`;
+/// `emptyworkout` for one without a day;
 /// `activity` and `activitystates` for the Lock Screen and Dynamic Island rest timer;
 /// `welcome` and `plans` for the first launch and `newplan` for naming a new plan; or `planedit`, `planset`,
 /// `plansettyping`, `addexercise`, `newday` and `firstday` for the plan editor, and `editworkout` and
@@ -22,6 +23,7 @@ enum DebugLaunch {
     private static let log = Logger(subsystem: "ca.gureet.kitae", category: "debug")
     private static let workoutScreens: Set = [
         "workout", "typing", "finish", "options", "minimized", "switch", "editworkout", "workoutedit", "history",
+        "emptyworkout",
     ]
     private static let historyScreens: Set = ["history", "workoutdetail"]
     private static let exerciseScreens: Set = ["exercises", "exercise", "howto"]
@@ -113,6 +115,10 @@ enum DebugLaunch {
         if workoutScreens.contains(screen) || exerciseScreens.contains(screen) {
             addExampleNotes(to: model)
         }
+        if screen == "emptyworkout" {
+            startExampleEmptyWorkout(in: model)
+            return
+        }
         guard workoutScreens.contains(screen), let day = model.selectedDay else { return }
         model.startWorkout(day, at: Date.now.addingTimeInterval(-(23 * 60 + 36)))
         guard let workout = model.workout else { return }
@@ -122,6 +128,19 @@ enum DebugLaunch {
             }
         }
         workout.startRest(seconds: 95)
+        model.isWorkoutPresented = false
+    }
+
+    /// An empty workout with two exercises added, long enough to scroll.
+    private static func startExampleEmptyWorkout(in model: AppModel) {
+        model.startEmptyWorkout()
+        guard let workout = model.workout else { return }
+        let exercises = (try? model.database.read { db in try Exercises.all(db) }) ?? []
+        for (name, sets) in [("Bench Press", 9), ("Incline Bench", 3)] {
+            guard let exercise = exercises.first(where: { $0.name == name }) else { continue }
+            workout.addExercise(exercise.id)
+            for _ in 1..<sets { workout.addSet(to: exercise.id) }
+        }
         model.isWorkoutPresented = false
     }
 
@@ -207,7 +226,7 @@ enum DebugLaunch {
 
     /// Whether the example workout should open, rather than stay minimized.
     static var opensWorkout: Bool {
-        ["workout", "typing", "finish", "options", "workoutedit"].contains(screen ?? "")
+        ["workout", "emptyworkout", "typing", "finish", "options", "workoutedit"].contains(screen ?? "")
     }
 }
 #endif

@@ -43,7 +43,7 @@ struct WorkoutView: View {
             .background(Color.paper)
             .safeAreaBar(edge: .bottom) {
                 // The bottom of the safe area sits on top of the keyboard while one is up.
-                if focus == nil {
+                if typing == nil {
                     bottomBar
                 } else {
                     keyboardBar
@@ -89,6 +89,15 @@ struct WorkoutView: View {
         .sensoryFeedback(.success, trigger: workout.doneCount) { old, new in new > old }
         .sensoryFeedback(.warning, trigger: workout.restsFinished)
         .task { await openDebugScreen() }
+    }
+
+    /// The field being typed in. The focus can stay on a field for good when its set is deleted, so
+    /// one whose set is gone doesn't count.
+    private var typing: SetField? {
+        switch focus {
+        case .reps(let id)?, .weight(let id)?: workout.set(id) == nil ? nil : focus
+        case nil: nil
+        }
     }
 
     // MARK: Exercises and sets
@@ -313,7 +322,7 @@ struct WorkoutView: View {
     private var keyboardBar: some View {
         HStack(spacing: 8) {
             HStack(spacing: 0) {
-                switch focus {
+                switch typing {
                 case .weight(let id)?:
                     ForEach(model.weightFormatter.unit.steps, id: \.self) { step in
                         stepButton((step < 0 ? "−" : "+") + stepNumber(abs(step))) { changeWeight(id, by: step) }

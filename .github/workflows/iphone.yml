@@ -108,6 +108,21 @@ jobs:
           fi
           exit "$status"
 
+      # Real touches on the workout's sets, which the unit tests can't make.
+      - name: Test swiping sets
+        working-directory: ios
+        env:
+          UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          log="$RUNNER_TEMP/uitests.log"
+          status=0
+          xcodebuild test -project Kitae.xcodeproj -scheme Kitae -destination "id=$UDID" \
+            -derivedDataPath "$RUNNER_TEMP/derived" -only-testing:KitaeUITests/SwipeSetTests -parallel-testing-enabled NO \
+            -collect-test-diagnostics never > "$log" 2>&1 || status=$?
+          grep -E ' error: |^error: |^Test Case .*(passed|failed)|\*\* [A-Z ]+ \*\*' "$log" | head -100 || true
+          if [ "$status" != 0 ]; then tail -30 "$log"; fi
+          exit "$status"
+
       - name: Show the shared module's Swift names
         if: failure()
         run: |

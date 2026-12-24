@@ -209,7 +209,10 @@ fun NoExerciseFound(search: String, onMake: () -> Unit, modifier: Modifier = Mod
     )
 }
 
-/** A row that's taken out by swiping it to the start, over red. It slides on [background]. */
+/**
+ * A row that's taken out by swiping it to the start, over red, once it's let go: sliding it back
+ * keeps it. It slides on [background].
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Swipeable(
@@ -221,8 +224,9 @@ fun Swipeable(
     val colors = kitaeColors
     val state = rememberSwipeToDismissBoxState()
     val swiped by rememberUpdatedState(onSwiped)
-    LaunchedEffect(state.currentValue) {
-        if (state.currentValue == SwipeToDismissBoxValue.EndToStart) {
+    // Not currentValue, which changes while the finger is still down, halfway across.
+    LaunchedEffect(state.settledValue) {
+        if (state.settledValue == SwipeToDismissBoxValue.EndToStart) {
             swiped()
             state.snapTo(SwipeToDismissBoxValue.Settled)
         }
