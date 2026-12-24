@@ -2,7 +2,7 @@
 
 What's new in each build of Kamae for iPhone, called Kitae until November 2026. Builds go to [TestFlight](https://testflight.apple.com/join/GTKbw4Hg), and from 1.0 (2) each one is also on [GitHub's Releases page](https://github.com/koyomi-apps/kamae/releases) as an IPA for sideloading.
 
-## 1.0 (7) · not released yet
+## 1.0 (7) · 2026-12-24
 
 - **Swiping sets, tidied up.** A swipe that started on a set's checkmark and stopped short no longer ticks the set off, and Finish comes back after deleting the set you were typing in.
 - **24 more exercises,** for 203 in all: Floor Press, Svend Press, Y-Raises, Lu Raises, Cross-Body Hammer Curls, Drag Curls, JM Press, Single-Arm Cable Pushdowns, Machine Pullovers, Machine Lat Pull-down, Meadows Rows, Machine High Rows, Smith Machine Shrugs, Cable Shrugs, Pendulum Squats, Belt Squats, Sissy Squats, Glute-Ham Raises, Smith Machine Hip Thrusts, Curtsy Lunges, Donkey Calf Raises, Dragon Flags, L-Sit and Copenhagen Plank, each with its steps, muscles, animation and energy estimate. Asked for in issue #46.
