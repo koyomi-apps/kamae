@@ -16,8 +16,8 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         // Major × 10000 + minor × 100 + patch: 0.9.x are test builds, and 1.0.0 is 10000.
-        versionCode = 903
-        versionName = "0.9.3"
+        versionCode = 904
+        versionName = "0.9.4"
     }
 
     buildTypes {
